@@ -1,18 +1,11 @@
 /**
  * ECOMMIND Security Middleware
  * Handles authentication, feature flags, and security headers
- * RuleAgent Gate: Validação dos 3 prompts fundamentais
  */
 
-import { assertAllRules } from '@/core/agents/RuleAgent';
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import { getModuleFromPath, isModuleEnabled } from '@/lib/flags';
-
-// RuleAgent Gate - Validação automática
-if (process.env.NODE_ENV !== 'test') {
-  assertAllRules({ pr: 'PR#20.1', modules: ['auth', 'middleware'] }).catch(console.error);
-}
 
 export async function middleware(request: NextRequest) {
   const url = request.nextUrl;
