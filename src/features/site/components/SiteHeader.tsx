@@ -38,9 +38,9 @@ export function SiteHeader() {
             <Link href="/login" className="text-sm font-medium hover:text-primary transition-colors">
               Entrar
             </Link>
-            <Button asChild>
-              <Link href="/register">Começar Grátis</Link>
-            </Button>
+            <Link href="/register">
+              <Button>Começar Grátis</Button>
+            </Link>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -79,11 +79,11 @@ export function SiteHeader() {
               >
                 Entrar
               </Link>
-              <Button asChild className="w-full">
-                <Link href="/register" onClick={() => setIsMenuOpen(false)}>
+              <Link href="/register" onClick={() => setIsMenuOpen(false)}>
+                <Button className="w-full">
                   Começar Grátis
-                </Link>
-              </Button>
+                </Button>
+              </Link>
             </nav>
           </div>
         )}

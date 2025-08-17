@@ -187,19 +187,18 @@ export function PricingSection({ plans = pricingPlans }: PricingSectionProps) {
                 </div>
 
                 {/* CTA */}
-                <Button 
-                  asChild 
-                  className={`w-full ${
-                    plan.recommended 
-                      ? 'bg-primary text-primary-foreground hover:bg-primary/90' 
-                      : ''
-                  }`}
-                  variant={plan.recommended ? 'default' : 'outline'}
-                >
-                  <Link href={plan.ctaHref}>
+                <Link href={plan.ctaHref}>
+                  <Button
+                    className={`w-full ${
+                      plan.recommended
+                        ? 'bg-primary text-primary-foreground hover:bg-primary/90'
+                        : ''
+                    }`}
+                    variant={plan.recommended ? 'default' : 'outline'}
+                  >
                     {plan.ctaText}
-                  </Link>
-                </Button>
+                  </Button>
+                </Link>
               </div>
             </motion.div>
           ))}

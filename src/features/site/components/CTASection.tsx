@@ -98,27 +98,25 @@ export function CTASection({
             transition={{ duration: 0.6, delay: 0.4 }}
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
-            <Button
-              asChild
-              size="lg"
-              className="bg-white text-primary hover:bg-white/90 shadow-lg hover:shadow-xl transition-all duration-300 group min-w-[200px]"
-            >
-              <Link href={primaryCTA.href}>
+            <Link href={primaryCTA.href}>
+              <Button
+                size="lg"
+                className="bg-white text-primary hover:bg-white/90 shadow-lg hover:shadow-xl transition-all duration-300 group min-w-[200px]"
+              >
                 {primaryCTA.text}
                 <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Button>
+              </Button>
+            </Link>
 
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="border-white/30 text-white hover:bg-white/10 hover:border-white/50 min-w-[200px]"
-            >
-              <Link href={secondaryCTA.href}>
+            <Link href={secondaryCTA.href}>
+              <Button
+                variant="outline"
+                size="lg"
+                className="border-white/30 text-white hover:bg-white/10 hover:border-white/50 min-w-[200px]"
+              >
                 {secondaryCTA.text}
-              </Link>
-            </Button>
+              </Button>
+            </Link>
           </motion.div>
 
           {/* Trust Indicators */}

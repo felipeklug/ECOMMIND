@@ -76,16 +76,16 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
 
             {/* Desktop CTAs */}
             <div className="hidden md:flex items-center space-x-4">
-              <Button variant="ghost" size="sm" asChild>
-                <Link href="/auth/signin">
+              <Link href="/auth/signin">
+                <Button variant="ghost" size="sm">
                   Entrar
-                </Link>
-              </Button>
-              <Button size="sm" asChild>
-                <Link href="/auth/signup">
+                </Button>
+              </Link>
+              <Link href="/auth/signup">
+                <Button size="sm">
                   Começar Grátis
-                </Link>
-              </Button>
+                </Button>
+              </Link>
             </div>
 
             {/* Mobile Menu Button */}
@@ -120,16 +120,16 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
                 ))}
                 
                 <div className="pt-4 space-y-3 border-t border-primary-800/50">
-                  <Button variant="ghost" size="sm" className="w-full" asChild>
-                    <Link href="/auth/signin">
+                  <Link href="/auth/signin">
+                    <Button variant="ghost" size="sm" className="w-full">
                       Entrar
-                    </Link>
-                  </Button>
-                  <Button size="sm" className="w-full" asChild>
-                    <Link href="/auth/signup">
+                    </Button>
+                  </Link>
+                  <Link href="/auth/signup">
+                    <Button size="sm" className="w-full">
                       Começar Grátis
-                    </Link>
-                  </Button>
+                    </Button>
+                  </Link>
                 </div>
               </div>
             </div>

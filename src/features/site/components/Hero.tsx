@@ -120,15 +120,17 @@ export function Hero() {
                 transition={{ delay: 0.5, duration: 0.6 }}
                 className="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start"
               >
-                <Button asChild size="lg" className="group">
-                  <Link href="/login">
+                <Link href="/login">
+                  <Button size="lg" className="group">
                     Começar Agora
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </Button>
-                <Button asChild variant="outline" size="lg">
-                  <Link href="/precos">Ver Planos</Link>
-                </Button>
+                  </Button>
+                </Link>
+                <Link href="/precos">
+                  <Button variant="outline" size="lg">
+                    Ver Planos
+                  </Button>
+                </Link>
               </motion.div>
 
               {/* Stats */}

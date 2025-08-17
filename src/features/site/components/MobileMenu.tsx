@@ -157,25 +157,23 @@ const MobileMenu = React.forwardRef<HTMLDivElement, MobileMenuProps>(
 
                 {/* CTAs */}
                 <div className="p-6 border-t border-primary-800 space-y-4">
-                  <Button 
-                    variant="ghost" 
-                    size="lg" 
-                    className="w-full" 
-                    asChild
-                  >
-                    <Link href="/auth/signin" onClick={onClose}>
+                  <Link href="/auth/signin" onClick={onClose}>
+                    <Button
+                      variant="ghost"
+                      size="lg"
+                      className="w-full"
+                    >
                       Entrar
-                    </Link>
-                  </Button>
-                  <Button 
-                    size="lg" 
-                    className="w-full" 
-                    asChild
-                  >
-                    <Link href="/auth/signup" onClick={onClose}>
+                    </Button>
+                  </Link>
+                  <Link href="/auth/signup" onClick={onClose}>
+                    <Button
+                      size="lg"
+                      className="w-full"
+                    >
                       Começar Grátis
-                    </Link>
-                  </Button>
+                    </Button>
+                  </Link>
                 </div>
               </div>
             </motion.div>

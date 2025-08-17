@@ -129,17 +129,16 @@ export function ModulesSection({ modules: modulesProp = modules }: ModulesSectio
 
                 {/* CTA */}
                 {module.ctaHref && (
-                  <Button 
-                    asChild 
-                    variant="outline" 
-                    size="sm" 
-                    className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
-                  >
-                    <Link href={module.ctaHref}>
+                  <Link href={module.ctaHref}>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
+                    >
                       Ver Detalhes
                       <ArrowRight className="w-4 h-4 ml-2" />
-                    </Link>
-                  </Button>
+                    </Button>
+                  </Link>
                 )}
               </div>
             </motion.div>

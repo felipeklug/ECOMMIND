@@ -96,15 +96,14 @@ const SectionHeader = React.forwardRef<HTMLDivElement, SectionHeaderProps>(
             align === "right" && "flex justify-end"
           )}>
             {cta.href ? (
-              <Button 
-                asChild 
-                variant={cta.variant || "default"}
-                size={size === "lg" ? "lg" : "default"}
-              >
-                <a href={cta.href}>
+              <a href={cta.href}>
+                <Button
+                  variant={cta.variant || "default"}
+                  size={size === "lg" ? "lg" : "default"}
+                >
                   {cta.text}
-                </a>
-              </Button>
+                </Button>
+              </a>
             ) : (
               <Button 
                 onClick={cta.onClick}
