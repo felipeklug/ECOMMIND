@@ -1,9 +1,39 @@
 # Landing Page MANIFEST - PR#20.3
 
-**Status**: ✅ COMPLETO  
-**Data**: 2025-01-16  
-**Branch**: feature/landing-v1  
-**Commit**: [skip deploy]  
+**Status**: ✅ COMPLETO
+**Data**: 2025-01-16
+**Branch**: feature/landing-v1
+**Commit**: [skip deploy]
+
+## PR_METADATA (RULE#0+ Required)
+
+```yaml
+KEY_COMPONENTS:
+  - src/features/site/components/FeatureGrid.tsx
+  - src/features/site/components/ModulesSection.tsx
+  - src/features/site/components/HowItWorks.tsx
+  - src/features/site/components/BenefitsSection.tsx
+  - src/features/site/components/PricingSection.tsx
+  - src/features/site/components/SecuritySection.tsx
+  - src/features/site/components/TestimonialsSection.tsx
+  - src/features/site/components/FAQSection.tsx
+  - src/features/site/components/CTASection.tsx
+
+CRITICAL_ROUTES:
+  - src/app/page.tsx
+
+API_CONTRACTS: []
+
+DB_ARTIFACTS: []
+
+RLS_REQUIRED: false
+
+ENV_VARS: []
+
+SEEDS_OPTIONAL: false
+
+SKIP_DEPLOY: true
+```
 
 ## Arquivos Criados/Modificados
 

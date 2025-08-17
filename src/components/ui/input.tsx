@@ -1,21 +1,89 @@
-import * as React from "react"
+/**
+ * Input Component - ECOMMIND Design System
+ * Premium input with variants and accessibility
+ */
 
-import { cn } from "@/lib/utils"
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
 
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
-  return (
-    <input
-      type={type}
-      data-slot="input"
-      className={cn(
-        "file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
-        "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]",
-        "aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
-        className
-      )}
-      {...props}
-    />
-  )
+const inputVariants = cva(
+  "flex w-full rounded-xl border bg-surface-2 px-3 py-2 text-sm transition-all file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+  {
+    variants: {
+      variant: {
+        default: "border-primary-800 hover:border-primary-700 focus:border-primary-500",
+        error: "border-error focus:border-error focus-visible:ring-error",
+        success: "border-success focus:border-success focus-visible:ring-success",
+      },
+      size: {
+        default: "h-10",
+        sm: "h-8 text-xs",
+        lg: "h-12 text-base",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  }
+);
+
+export interface InputProps
+  extends React.InputHTMLAttributes<HTMLInputElement>,
+    VariantProps<typeof inputVariants> {
+  error?: string;
+  leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
 }
 
-export { Input }
+const Input = React.forwardRef<HTMLInputElement, InputProps>(
+  ({ className, variant, size, type, error, leftIcon, rightIcon, ...props }, ref) => {
+    const hasError = !!error;
+    const finalVariant = hasError ? "error" : variant;
+
+    if (leftIcon || rightIcon) {
+      return (
+        <div className="relative">
+          {leftIcon && (
+            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
+              {leftIcon}
+            </div>
+          )}
+          <input
+            type={type}
+            className={cn(
+              inputVariants({ variant: finalVariant, size, className }),
+              leftIcon && "pl-10",
+              rightIcon && "pr-10"
+            )}
+            ref={ref}
+            aria-invalid={hasError}
+            aria-describedby={hasError ? `${props.id}-error` : undefined}
+            {...props}
+          />
+          {rightIcon && (
+            <div className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">
+              {rightIcon}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    return (
+      <input
+        type={type}
+        className={cn(inputVariants({ variant: finalVariant, size, className }))}
+        ref={ref}
+        aria-invalid={hasError}
+        aria-describedby={hasError ? `${props.id}-error` : undefined}
+        {...props}
+      />
+    );
+  }
+);
+
+Input.displayName = "Input";
+
+export { Input, inputVariants };

@@ -1,116 +1,148 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: ["class"],
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/features/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
+    container: {
+      center: true,
+      padding: "2rem",
+      screens: {
+        "2xl": "1400px",
+      },
+    },
     extend: {
+      fontFamily: {
+        sans: ["var(--font-family)", "ui-sans-serif", "system-ui"],
+        inter: ["Inter", "ui-sans-serif", "system-ui"],
+      },
       colors: {
-        // ECOMMIND Premium Fintech Palette
+        // ECOMMIND Brand Colors (Roxo/Fúcsia + Preto + Branco)
         primary: {
-          50: '#f0f1f3',
-          100: '#d4d7dd',
-          200: '#a9b0c0',
-          300: '#7d89a3',
-          400: '#526286',
-          500: '#273b69',
-          600: '#1f2f54',
-          700: '#17233f',
-          800: '#0f172a',
-          900: '#0B0D17', // Azul petróleo profundo - base dark sofisticada
+          950: "var(--color-primary-950)",
+          900: "var(--color-primary-900)",
+          800: "var(--color-primary-800)",
+          700: "var(--color-primary-700)",
+          600: "var(--color-primary-600)",
+          500: "var(--color-primary-500)",
+          400: "var(--color-primary-400)",
+          DEFAULT: "var(--color-primary-500)",
+          foreground: "var(--white)",
         },
         accent: {
-          50: '#e6fffa',
-          100: '#b3fff0',
-          200: '#80ffe6',
-          300: '#4dffdc',
-          400: '#1affd2',
-          500: '#00FFB2', // Verde menta neon - destaque KPIs positivos
-          600: '#00e6a0',
-          700: '#00cc8e',
-          800: '#00b37c',
-          900: '#00996a',
+          500: "var(--color-accent-500)",
+          DEFAULT: "var(--color-accent-500)",
+          foreground: "var(--white)",
         },
-        electric: {
-          50: '#f3f0ff',
-          100: '#e0d4ff',
-          200: '#c7b3ff',
-          300: '#ae92ff',
-          400: '#9571ff',
-          500: '#7C3AED', // Roxo elétrico - ações e botões principais
-          600: '#6d32d6',
-          700: '#5e2abf',
-          800: '#4f22a8',
-          900: '#401a91',
+        surface: {
+          DEFAULT: "var(--color-surface)",
+          2: "var(--color-surface-2)",
         },
-        neutral: {
-          50: '#f9f9f9',
-          100: '#f5f5f5', // Cinza claro para contraste
-          200: '#e5e5e5',
-          300: '#d4d4d4',
-          400: '#a3a3a3',
-          500: '#737373',
-          600: '#525252',
-          700: '#404040',
-          800: '#262626',
-          900: '#1E1E1E', // Cinza carvão
+        // Semantic colors
+        background: "var(--color-surface)",
+        foreground: "var(--color-on-surface)",
+        muted: {
+          DEFAULT: "var(--color-surface-2)",
+          foreground: "var(--color-on-muted)",
         },
-        danger: {
-          50: '#fef2f2',
-          100: '#fee2e2',
-          200: '#fecaca',
-          300: '#fca5a5',
-          400: '#f87171',
-          500: '#FF4C4C', // Vermelho para alertas
-          600: '#dc2626',
-          700: '#b91c1c',
-          800: '#991b1b',
-          900: '#7f1d1d',
+        card: {
+          DEFAULT: "var(--color-surface-2)",
+          foreground: "var(--color-on-surface)",
         },
-        gold: {
-          50: '#fffbeb',
-          100: '#fef3c7',
-          200: '#fde68a',
-          300: '#fcd34d',
-          400: '#fbbf24',
-          500: '#FFB800', // Amarelo dourado para alertas
-          600: '#d97706',
-          700: '#b45309',
-          800: '#92400e',
-          900: '#78350f',
+        border: "var(--color-primary-800)",
+        input: "var(--color-surface-2)",
+        ring: "var(--color-accent-500)",
+        // Status colors
+        success: "var(--color-success)",
+        warning: "var(--color-warning)",
+        error: "var(--color-error)",
+        destructive: {
+          DEFAULT: "var(--color-error)",
+          foreground: "var(--white)",
         },
-        // CSS Variables para compatibilidade com Shadcn
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
-        card: 'hsl(var(--card))',
-        'card-foreground': 'hsl(var(--card-foreground))',
-        popover: 'hsl(var(--popover))',
-        'popover-foreground': 'hsl(var(--popover-foreground))',
-        muted: 'hsl(var(--muted))',
-        'muted-foreground': 'hsl(var(--muted-foreground))',
-        accent: 'hsl(var(--accent))',
-        'accent-foreground': 'hsl(var(--accent-foreground))',
-        destructive: 'hsl(var(--destructive))',
-        'destructive-foreground': 'hsl(var(--destructive-foreground))',
-        border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
+        // Legacy shadcn compatibility
+        secondary: {
+          DEFAULT: "var(--color-surface-2)",
+          foreground: "var(--color-on-surface)",
+        },
+        popover: {
+          DEFAULT: "var(--color-surface-2)",
+          foreground: "var(--color-on-surface)",
+        },
       },
-      fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+      borderRadius: {
+        lg: "var(--radius-xl)",
+        md: "calc(var(--radius-xl) - 4px)",
+        sm: "calc(var(--radius-xl) - 8px)",
+        xl: "var(--radius-xl)",
+        "2xl": "var(--radius-2xl)",
+      },
+      boxShadow: {
+        soft: "var(--shadow-soft)",
+        glow: "var(--shadow-glow)",
       },
       spacing: {
+        xs: "var(--spacing-xs)",
+        sm: "var(--spacing-sm)",
+        md: "var(--spacing-md)",
+        lg: "var(--spacing-lg)",
+        xl: "var(--spacing-xl)",
+        "2xl": "var(--spacing-2xl)",
+        "3xl": "var(--spacing-3xl)",
+        "4xl": "var(--spacing-4xl)",
         '18': '4.5rem',
         '88': '22rem',
       },
-      animation: {
-        'fade-in': 'fadeIn 0.5s ease-in-out',
-        'slide-up': 'slideUp 0.3s ease-out',
-        'pulse-slow': 'pulse 3s infinite',
+      fontSize: {
+        xs: "var(--font-size-xs)",
+        sm: "var(--font-size-sm)",
+        base: "var(--font-size-base)",
+        md: "var(--font-size-md)",
+        lg: "var(--font-size-lg)",
+        xl: "var(--font-size-xl)",
+        "2xl": "var(--font-size-2xl)",
+        "3xl": "var(--font-size-3xl)",
+        "4xl": "var(--font-size-4xl)",
+        "5xl": "var(--font-size-5xl)",
+      },
+      transitionDuration: {
+        fast: "150ms",
+        base: "200ms",
+        slow: "300ms",
+      },
+      zIndex: {
+        dropdown: "1000",
+        sticky: "1020",
+        fixed: "1030",
+        "modal-backdrop": "1040",
+        modal: "1050",
+        popover: "1060",
+        tooltip: "1070",
+        toast: "1080",
       },
       keyframes: {
+        "accordion-down": {
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
+        },
+        "accordion-up": {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        "fade-in-up": {
+          from: {
+            opacity: "0",
+            transform: "translateY(20px)"
+          },
+          to: {
+            opacity: "1",
+            transform: "translateY(0)"
+          },
+        },
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
@@ -119,6 +151,23 @@ module.exports = {
           '0%': { transform: 'translateY(10px)', opacity: '0' },
           '100%': { transform: 'translateY(0)', opacity: '1' },
         },
+        pulse: {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.5" },
+        },
+        spin: {
+          to: { transform: "rotate(360deg)" },
+        },
+      },
+      animation: {
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-in-up": "fade-in-up 0.6s ease-out",
+        'fade-in': 'fadeIn 0.5s ease-in-out',
+        'slide-up': 'slideUp 0.3s ease-out',
+        'pulse-slow': 'pulse 3s infinite',
+        pulse: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+        spin: "spin 1s linear infinite",
       },
     },
   },

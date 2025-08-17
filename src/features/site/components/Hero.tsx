@@ -38,9 +38,13 @@ const features = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-background via-background to-muted/20 pt-16 pb-20 sm:pt-24 sm:pb-32">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-5" />
+    <section className="relative overflow-hidden bg-gradient-to-br from-surface via-surface to-primary-950/20 pt-24 pb-20 sm:pt-32 sm:pb-32">
+      {/* Background Elements */}
+      <div className="absolute inset-0">
+        <div className="absolute top-20 left-10 w-32 h-32 rounded-full bg-primary-500/10 blur-3xl" />
+        <div className="absolute bottom-20 right-10 w-48 h-48 rounded-full bg-accent-500/10 blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-primary-400/5 blur-3xl" />
+      </div>
       
       <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
@@ -59,8 +63,9 @@ export function Hero() {
                 transition={{ delay: 0.1, duration: 0.5 }}
                 className="mb-6"
               >
-                <Badge variant="secondary" className="px-4 py-2 text-sm font-medium">
-                  🚀 Nova versão 2.0 disponível
+                <Badge variant="accent" className="inline-flex items-center gap-2 px-3 py-1">
+                  <Zap className="w-3 h-3" />
+                  Novo: IA Autônoma para E-commerce
                 </Badge>
               </motion.div>
 

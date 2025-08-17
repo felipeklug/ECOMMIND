@@ -8,9 +8,10 @@ import { FeatureGrid } from '@/features/site/components/FeatureGrid';
 import { ModulesSection } from '@/features/site/components/ModulesSection';
 import { HowItWorks } from '@/features/site/components/HowItWorks';
 import { BenefitsSection } from '@/features/site/components/BenefitsSection';
+import { ResultsSection } from '@/features/site/components/ResultsSection';
+import { TestimonialsCarousel } from '@/features/site/components/TestimonialsCarousel';
 import { PricingSection } from '@/features/site/components/PricingSection';
 import { SecuritySection } from '@/features/site/components/SecuritySection';
-import { TestimonialsSection } from '@/features/site/components/TestimonialsSection';
 import { FAQSection } from '@/features/site/components/FAQSection';
 import { CTASection } from '@/features/site/components/CTASection';
 
@@ -50,8 +51,11 @@ export default function HomePage() {
       {/* Benefits & KPIs */}
       <BenefitsSection />
 
+      {/* Results & Metrics */}
+      <ResultsSection />
+
       {/* Testimonials */}
-      <TestimonialsSection />
+      <TestimonialsCarousel />
 
       {/* Pricing */}
       <PricingSection />
