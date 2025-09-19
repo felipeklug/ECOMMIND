@@ -9,7 +9,7 @@ import { logSecure } from '@/lib/logger';
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get('code');
-  const redirect = searchParams.get('redirect') || searchParams.get('redirectTo') || '/app';
+  const redirect = searchParams.get('redirect') || searchParams.get('redirectTo') || '/dashboard';
 
   if (code) {
     try {

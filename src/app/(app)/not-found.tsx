@@ -2,6 +2,8 @@
  * 404 Page - Página não encontrada (App)
  */
 
+'use client'
+
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Home, ArrowLeft, Search } from 'lucide-react';

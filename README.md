@@ -4,6 +4,18 @@ A única plataforma que transforma seu WhatsApp no centro de comando do seu e-co
 
 🚀 **Deploy Status**: Ready for production deployment on Vercel
 
+## ✅ Status do Projeto
+
+**PR#0.0 - Baseline + Landing Page + Auth (Login, Signup, Reset, Dashboard)**
+
+- ✅ Landing Page funcional com hero, diferenciais, CTA e FAQ
+- ✅ Sistema de autenticação completo com Supabase
+- ✅ Páginas de Login, Signup e Reset de senha
+- ✅ Dashboard inicial com placeholder para módulos futuros
+- ✅ Fluxo de conversão: Landing → Signup → Login → Dashboard
+- ✅ Guards de deploy (Auth, Branding, Flow E2E)
+- ✅ Design System premium roxo/fúcsia/preto/branco
+
 ## 🚀 Funcionalidades Principais
 
 ### 📊 BI Analítico e Operacional
@@ -133,11 +145,48 @@ npm run dev
 - Predictive AI features
 - Additional integrations
 
+## 🛡️ Guards de Qualidade
+
+O projeto inclui guards automáticos para garantir qualidade antes do deploy:
+
+### Deploy Guard
+Verifica se a autenticação está configurada corretamente:
+```bash
+pnpm run guard:deploy
+```
+
+### Branding Guard
+Valida se a identidade visual ECOMMIND está aplicada:
+```bash
+pnpm run guard:branding
+```
+
+### Flow Guard
+Testa o fluxo completo E2E (Landing → Signup → Login → Dashboard):
+```bash
+pnpm run guard:flow
+```
+
+### Executar Todos os Guards
+```bash
+pnpm run guards
+```
+
+## 🚀 Rotas Implementadas
+
+- `/` - Landing Page com hero, diferenciais e CTA
+- `/signup` - Criação de conta com Supabase Auth
+- `/login` - Login com redirecionamento para dashboard
+- `/reset` - Recuperação de senha por email
+- `/dashboard` - Dashboard inicial (requer autenticação)
+- `/design-system` - Demonstração do Design System
+
 ## 📄 Documentação
 
 - [PRD Completo](docs/prd.md)
 - [Fluxos da Aplicação](.augment/rules/APP-FLOW.md)
 - [Briefing de Marketing](.augment/rules/briefing-marketing.mdc)
+- [Design System](README-DESIGN-SYSTEM.md)
 
 ## 🤝 Contribuição
 

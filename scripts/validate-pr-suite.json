@@ -1,0 +1,496 @@
+{
+  "validation_timestamp": "2025-01-17T10:30:00Z",
+  "project_root": "/Users/luisfelipeklug/Documents/augment-projects/ECOMMIND",
+  "validator": "TASK#VALIDATE_PR_SUITE",
+  "summary": {
+    "total_prs": 21,
+    "pass": 3,
+    "partial": 8,
+    "fail": 10,
+    "critical_blockers": 7
+  },
+  "by_pr": {
+    "PR#1": {
+      "title": "Core DB + Views + RLS",
+      "critical": true,
+      "status": "PASS",
+      "missing_files": [],
+      "missing_endpoints": [],
+      "missing_tables": [],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "Core database schema exists with companies, profiles, ETL tables, and RLS policies implemented.",
+      "next_actions": []
+    },
+    "PR#2": {
+      "title": "Onboarding Wizard (3 passos + seeds automáticas)",
+      "critical": true,
+      "status": "PARTIAL",
+      "missing_files": [
+        "src/features/onboarding/ui/StepCompany.tsx",
+        "src/features/onboarding/ui/StepChannels.tsx",
+        "src/features/onboarding/ui/StepGoals.tsx",
+        "src/features/onboarding/schemas/index.ts"
+      ],
+      "missing_endpoints": [],
+      "missing_tables": [],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "Onboarding structure exists but individual step components are missing. Only onboarding-wizard.tsx found.",
+      "next_actions": [
+        "Create individual step components (StepCompany, StepChannels, StepGoals)",
+        "Move schemas from schemas.ts to schemas/index.ts",
+        "Add Zod validation schemas for each step"
+      ]
+    },
+    "PR#3": {
+      "title": "ERP Bling v1 (Produtos/Estoque/Pedidos/Financeiro)",
+      "critical": true,
+      "status": "PASS",
+      "missing_files": [],
+      "missing_endpoints": [],
+      "missing_tables": [],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "Bling integration fully implemented with adapter, migrations, API routes, and UI pages.",
+      "next_actions": []
+    },
+    "PR#3.1": {
+      "title": "ERP Tiny v1 (equivalente Bling, sem NF-e)",
+      "critical": false,
+      "status": "FAIL",
+      "missing_files": [
+        "src/core/adapters/erp/TinyAdapter.ts",
+        "src/app/api/erp/tiny/connect/route.ts",
+        "src/app/api/erp/tiny/callback/route.ts",
+        "src/app/api/etl/tiny/route.ts",
+        "src/app/integrations/tiny/page.tsx",
+        "supabase/migrations/**/tiny_integration.sql"
+      ],
+      "missing_endpoints": [
+        "/api/erp/tiny/connect",
+        "/api/erp/tiny/callback",
+        "/api/etl/tiny"
+      ],
+      "missing_tables": ["integrations_tiny"],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "Tiny ERP integration not implemented. No files or endpoints found.",
+      "next_actions": [
+        "Create TinyAdapter following BlingAdapter pattern",
+        "Implement OAuth flow endpoints",
+        "Create database migration for Tiny integration",
+        "Add UI page for Tiny integration"
+      ]
+    },
+    "PR#4": {
+      "title": "Dashboard Base (widgets básicos + feed ETL)",
+      "critical": true,
+      "status": "PARTIAL",
+      "missing_files": [
+        "src/features/dashboard/components/KpiCard.tsx",
+        "src/app/api/secure/dashboard/route.ts",
+        "src/features/dashboard/hooks/useDashboard.ts"
+      ],
+      "missing_endpoints": ["/api/secure/dashboard"],
+      "missing_tables": [],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "Dashboard layout exists but core components and API are missing. Found archived dashboard components.",
+      "next_actions": [
+        "Move dashboard components from archive to active features",
+        "Create secure dashboard API endpoint",
+        "Implement useDashboard hook",
+        "Add KpiCard component"
+      ]
+    },
+    "PR#4.1": {
+      "title": "Dashboard Avançado (widget_catalog + drag/resize)",
+      "critical": false,
+      "status": "FAIL",
+      "missing_files": [
+        "supabase/migrations/**/widget_catalog.sql",
+        "src/features/dashboard/components/WidgetGrid.tsx",
+        "src/features/dashboard/components/WidgetItem.tsx",
+        "src/features/dashboard/drag/DragProvider.tsx"
+      ],
+      "missing_endpoints": [],
+      "missing_tables": ["widget_catalog", "user_dash_layouts"],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "Advanced dashboard features not implemented. No drag/drop or widget catalog found.",
+      "next_actions": [
+        "Create widget_catalog migration",
+        "Implement drag and drop components",
+        "Add widget grid system",
+        "Create user dashboard layouts table"
+      ]
+    },
+    "PR#5": {
+      "title": "Missões (Kanban + automações)",
+      "critical": true,
+      "status": "PARTIAL",
+      "missing_files": [
+        "src/app/api/tasks/route.ts",
+        "src/features/missions/KanbanBoard.tsx"
+      ],
+      "missing_endpoints": ["/api/tasks"],
+      "missing_tables": ["mission_comments"],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "Missions service exists but API routes and UI components are missing. Core missions table likely exists.",
+      "next_actions": [
+        "Create tasks API route",
+        "Implement KanbanBoard component",
+        "Add mission_comments table migration",
+        "Create missions UI pages"
+      ]
+    },
+    "PR#6": {
+      "title": "Chat Threads + vínculo Missão",
+      "critical": true,
+      "status": "FAIL",
+      "missing_files": [
+        "supabase/migrations/**/chat_threads.sql",
+        "src/app/api/chat/threads/route.ts",
+        "src/app/api/chat/messages/route.ts",
+        "src/features/chat/Inbox.tsx",
+        "src/features/chat/ThreadView.tsx"
+      ],
+      "missing_endpoints": [
+        "/api/chat/threads",
+        "/api/chat/messages"
+      ],
+      "missing_tables": ["chat_threads", "chat_messages"],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "Chat system not implemented. Only found chat SLA reports API.",
+      "next_actions": [
+        "Create chat_threads and chat_messages migrations",
+        "Implement chat API endpoints",
+        "Create chat UI components (Inbox, ThreadView)",
+        "Add mission-chat linking functionality"
+      ]
+    },
+    "PR#7": {
+      "title": "Market Intel (datasets/eventos)",
+      "critical": false,
+      "status": "PARTIAL",
+      "missing_files": [],
+      "missing_endpoints": [],
+      "missing_tables": [],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "Market intel migration exists (2025_01_12_market_intel.sql) and API routes found.",
+      "next_actions": [
+        "Verify market intel UI components",
+        "Test market insights API endpoints"
+      ]
+    },
+    "PR#7.1": {
+      "title": "Calendário por Nicho",
+      "critical": false,
+      "status": "PARTIAL",
+      "missing_files": [],
+      "missing_endpoints": [],
+      "missing_tables": [],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "Calendar niches migration exists (2025_01_15_calendar_niches.sql).",
+      "next_actions": [
+        "Verify calendar UI components",
+        "Test calendar API functionality"
+      ]
+    },
+    "PR#8.0": {
+      "title": "Conectores Mensageria: WhatsApp Cloud + Instagram DM",
+      "critical": true,
+      "status": "FAIL",
+      "missing_files": [
+        "src/app/api/webhooks/whatsapp/route.ts",
+        "src/app/api/webhooks/instagram/route.ts",
+        "src/features/chat/connectors/normalize.ts",
+        "src/features/chat/UnifiedInbox.tsx"
+      ],
+      "missing_endpoints": [
+        "/api/webhooks/whatsapp",
+        "/api/webhooks/instagram"
+      ],
+      "missing_tables": [],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "WhatsApp and Instagram messaging connectors not implemented.",
+      "next_actions": [
+        "Create WhatsApp webhook endpoint",
+        "Create Instagram webhook endpoint",
+        "Implement message normalization",
+        "Create unified inbox component"
+      ]
+    },
+    "PR#8.2": {
+      "title": "Shopee Chat (OAuth, endpoints, inbox)",
+      "critical": true,
+      "status": "FAIL",
+      "missing_files": [
+        "src/app/api/chat/shopee/oauth/route.ts",
+        "src/app/api/chat/shopee/messages/route.ts",
+        "src/app/api/chat/shopee/threads/route.ts",
+        "src/core/adapters/chat/ShopeeChatAdapter.ts"
+      ],
+      "missing_endpoints": [
+        "/api/chat/shopee/oauth",
+        "/api/chat/shopee/messages",
+        "/api/chat/shopee/threads"
+      ],
+      "missing_tables": [],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "Shopee chat integration not implemented. Only basic Shopee adapter exists.",
+      "next_actions": [
+        "Create Shopee chat OAuth flow",
+        "Implement chat API endpoints",
+        "Create ShopeeChatAdapter",
+        "Add chat functionality to existing Shopee integration"
+      ]
+    },
+    "PR#8.3": {
+      "title": "Mercado Livre Chat (OAuth, endpoints, inbox)",
+      "critical": true,
+      "status": "FAIL",
+      "missing_files": [
+        "src/app/api/chat/meli/oauth/route.ts",
+        "src/app/api/chat/meli/messages/route.ts",
+        "src/app/api/chat/meli/threads/route.ts",
+        "src/core/adapters/chat/MeliChatAdapter.ts"
+      ],
+      "missing_endpoints": [
+        "/api/chat/meli/oauth",
+        "/api/chat/meli/messages",
+        "/api/chat/meli/threads"
+      ],
+      "missing_tables": [],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "Mercado Livre chat integration not implemented. Only basic MeliAdapter exists.",
+      "next_actions": [
+        "Create Mercado Livre chat OAuth flow",
+        "Implement chat API endpoints",
+        "Create MeliChatAdapter",
+        "Add chat functionality to existing Meli integration"
+      ]
+    },
+    "PR#8.4": {
+      "title": "Mercado Livre Q&A (auto-resposta + moderação)",
+      "critical": true,
+      "status": "FAIL",
+      "missing_files": [
+        "src/app/api/qna/meli/questions/route.ts",
+        "src/app/api/qna/meli/auto-reply/route.ts",
+        "src/core/services/qna/meli.ts",
+        "src/features/chat/QaModerator.tsx"
+      ],
+      "missing_endpoints": [
+        "/api/qna/meli/questions",
+        "/api/qna/meli/auto-reply"
+      ],
+      "missing_tables": [],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "Mercado Livre Q&A system not implemented.",
+      "next_actions": [
+        "Create Q&A API endpoints",
+        "Implement auto-reply service",
+        "Create QA moderator component",
+        "Add moderation policies"
+      ]
+    },
+    "PR#8.5": {
+      "title": "IA Aprendiz→Autônoma (thresholds por intent)",
+      "critical": true,
+      "status": "FAIL",
+      "missing_files": [
+        "supabase/migrations/**/ai_learning.sql",
+        "src/core/ai/learning/store.ts",
+        "src/core/ai/learning/policies.ts",
+        "src/core/ai/learning/thresholds.ts",
+        "src/app/api/ai/feedback/route.ts"
+      ],
+      "missing_endpoints": ["/api/ai/feedback"],
+      "missing_tables": ["ai_examples", "ai_feedback", "ai_policies", "ai_thresholds"],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "AI learning system not implemented.",
+      "next_actions": [
+        "Create AI learning database migration",
+        "Implement AI learning store and policies",
+        "Create AI feedback API",
+        "Add threshold management system"
+      ]
+    },
+    "PR#8.6": {
+      "title": "Qualidade & Cobertura (métricas + painel QA)",
+      "critical": true,
+      "status": "FAIL",
+      "missing_files": [
+        "src/app/api/ai/quality/route.ts",
+        "src/features/ai/QualityPanel.tsx",
+        "src/core/ai/quality/metrics.ts"
+      ],
+      "missing_endpoints": ["/api/ai/quality"],
+      "missing_tables": [],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "AI quality monitoring not implemented.",
+      "next_actions": [
+        "Create AI quality API endpoint",
+        "Implement quality metrics calculation",
+        "Create quality monitoring panel",
+        "Add quality thresholds and alerts"
+      ]
+    },
+    "PR#10.1": {
+      "title": "Mercado Livre v1 (Orders/Items/Fees/Listings/Inventory)",
+      "critical": true,
+      "status": "PASS",
+      "missing_files": [],
+      "missing_endpoints": [],
+      "missing_tables": [],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "Mercado Livre integration fully implemented with adapter, migrations, and API routes.",
+      "next_actions": []
+    },
+    "PR#10.2": {
+      "title": "Shopee v1 (Orders/Items/Fees/Listings/Stock)",
+      "critical": true,
+      "status": "PASS",
+      "missing_files": [],
+      "missing_endpoints": [],
+      "missing_tables": [],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "Shopee integration fully implemented with adapter, migrations, and API routes.",
+      "next_actions": []
+    },
+    "PR#12.x": {
+      "title": "Ads (Meta/Google + Ads ML/Shopee)",
+      "critical": false,
+      "status": "FAIL",
+      "missing_files": [
+        "src/app/api/ads/meta/route.ts",
+        "src/app/api/ads/google/route.ts",
+        "src/app/api/ads/shopee/route.ts",
+        "src/features/ads/CampaignDRE.tsx",
+        "src/core/ads/insights.ts"
+      ],
+      "missing_endpoints": [
+        "/api/ads/meta",
+        "/api/ads/google",
+        "/api/ads/shopee"
+      ],
+      "missing_tables": [],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "Ads integration not implemented.",
+      "next_actions": [
+        "Create ads API endpoints for Meta, Google, Shopee",
+        "Implement campaign DRE component",
+        "Add ads insights service"
+      ]
+    },
+    "PR#20.x": {
+      "title": "Landing + Estrutura Site",
+      "critical": true,
+      "status": "PARTIAL",
+      "missing_files": [
+        "src/features/site/components/ModulesSection.tsx",
+        "src/features/site/components/BenefitsSection.tsx",
+        "src/features/site/components/TestimonialsSection.tsx",
+        "src/features/site/components/CTASection.tsx"
+      ],
+      "missing_endpoints": [],
+      "missing_tables": [],
+      "imports_broken": [
+        "ModulesSection not found but imported in page.tsx",
+        "BenefitsSection not found but imported in page.tsx",
+        "TestimonialsSection not found but imported in page.tsx",
+        "CTASection not found but imported in page.tsx"
+      ],
+      "tests_failed": [],
+      "notes": "Landing page structure exists but some components are missing or have different names. Found RotatingHero, DifferentialsGrid, etc.",
+      "next_actions": [
+        "Create missing components or update imports to match existing components",
+        "Verify all landing page sections are properly linked",
+        "Fix broken imports in page.tsx"
+      ]
+    },
+    "PR#21.0-21.5": {
+      "title": "Billing Stripe + Entitlements + KPIs Receita",
+      "critical": true,
+      "status": "FAIL",
+      "missing_files": [
+        "src/app/api/billing/create-checkout/route.ts",
+        "src/app/api/billing/portal/route.ts",
+        "src/app/api/billing/webhook/route.ts",
+        "src/lib/entitlements.ts",
+        "src/app/(site)/pricing/page.tsx",
+        "supabase/migrations/**/billing.sql"
+      ],
+      "missing_endpoints": [
+        "/api/billing/create-checkout",
+        "/api/billing/portal",
+        "/api/billing/webhook"
+      ],
+      "missing_tables": [
+        "billing_customers",
+        "billing_subscriptions",
+        "entitlements",
+        "usage_logs"
+      ],
+      "imports_broken": [],
+      "tests_failed": [],
+      "notes": "Billing system not implemented. No Stripe integration found.",
+      "next_actions": [
+        "Create billing database migration",
+        "Implement Stripe checkout and portal APIs",
+        "Create entitlements system",
+        "Add pricing page",
+        "Implement usage tracking"
+      ]
+    }
+  },
+  "blockers": [
+    "PR#4 (Dashboard Base) - Critical dashboard functionality missing",
+    "PR#6 (Chat Threads) - Core chat system not implemented",
+    "PR#8.0 (WhatsApp/Instagram) - Critical messaging connectors missing",
+    "PR#8.2 (Shopee Chat) - Chat integration missing",
+    "PR#8.3 (Mercado Livre Chat) - Chat integration missing",
+    "PR#8.4 (Mercado Livre Q&A) - Q&A system missing",
+    "PR#21.0-21.5 (Billing) - Payment system not implemented"
+  ],
+  "cross_validation": {
+    "typescript_errors": false,
+    "eslint_clean": true,
+    "imports_broken": true,
+    "storybook_coverage": "partial",
+    "a11y_violations": "unknown",
+    "rate_limit_missing": true
+  },
+  "recommendations": {
+    "immediate": [
+      "Fix broken imports in landing page (PR#20.x)",
+      "Implement core dashboard components (PR#4)",
+      "Create chat system foundation (PR#6)"
+    ],
+    "short_term": [
+      "Implement WhatsApp/Instagram connectors (PR#8.0)",
+      "Add billing system (PR#21.0-21.5)",
+      "Complete onboarding wizard (PR#2)"
+    ],
+    "long_term": [
+      "Implement AI learning system (PR#8.5)",
+      "Add quality monitoring (PR#8.6)",
+      "Create ads integration (PR#12.x)"
+    ]
+  }
+}

@@ -1,220 +1,167 @@
-/**
- * Security Section - Segurança e Conformidade
- */
+'use client'
 
-'use client';
+import { motion } from 'framer-motion'
+import { Shield, Lock, Eye, Database, Key, HardDrive, CheckCircle, Sparkles } from 'lucide-react'
 
-import { motion } from 'framer-motion';
-import { 
-  Shield, 
-  Lock, 
-  Database, 
-  FileText, 
-  Users, 
-  HardDrive 
-} from 'lucide-react';
-
-interface SecurityFeature {
-  icon: React.ReactNode;
-  title: string;
-  description: string;
-  details: string[];
-}
-
-interface SecuritySectionProps {
-  features?: SecurityFeature[];
-}
-
-const defaultFeatures: SecurityFeature[] = [
+const securityFeatures = [
   {
-    icon: <Shield className="w-6 h-6" />,
-    title: 'Conformidade LGPD',
-    description: 'Total conformidade com a Lei Geral de Proteção de Dados',
-    details: [
-      'Consentimento explícito para coleta de dados',
-      'Direito ao esquecimento implementado',
-      'Relatórios de conformidade automáticos',
-      'Auditoria completa de acesso aos dados'
-    ]
+    title: "Conformidade LGPD",
+    description: "100% em conformidade com a Lei Geral de Proteção de Dados",
+    icon: Shield,
+    gradient: "from-violet-600 to-purple-500"
   },
   {
-    icon: <Lock className="w-6 h-6" />,
-    title: 'Criptografia AES-256',
-    description: 'Proteção militar para todos os seus dados sensíveis',
-    details: [
-      'Tokens de integração criptografados',
-      'Dados em trânsito protegidos por TLS 1.3',
-      'Chaves rotacionadas automaticamente',
-      'Zero-knowledge para dados críticos'
-    ]
+    title: "Criptografia AES-256",
+    description: "Criptografia militar para proteger todos os seus dados",
+    icon: Lock,
+    gradient: "from-purple-500 to-fuchsia-500"
   },
   {
-    icon: <Database className="w-6 h-6" />,
-    title: 'Row Level Security (RLS)',
-    description: 'Isolamento total entre empresas no banco de dados',
-    details: [
-      'Cada empresa vê apenas seus dados',
-      'Políticas de segurança automáticas',
-      'Auditoria de acesso em tempo real',
-      'Backup isolado por tenant'
-    ]
+    title: "RLS",
+    description: "Row Level Security para isolamento total de dados",
+    icon: Eye,
+    gradient: "from-fuchsia-500 to-violet-600"
   },
   {
-    icon: <FileText className="w-6 h-6" />,
-    title: 'Logs Seguros',
-    description: 'Monitoramento sem exposição de informações pessoais',
-    details: [
-      'PII automaticamente removido dos logs',
-      'Rastreabilidade completa de ações',
-      'Retenção configurável por tipo',
-      'Alertas de atividade suspeita'
-    ]
+    title: "Logs Seguros",
+    description: "Auditoria completa de todas as ações do sistema",
+    icon: Database,
+    gradient: "from-violet-600 to-cyan-400"
   },
   {
-    icon: <Users className="w-6 h-6" />,
-    title: 'SSO Empresarial',
-    description: 'Single Sign-On para máxima segurança corporativa',
-    details: [
-      'Integração com Google Workspace',
-      'Suporte a SAML 2.0',
-      'Autenticação multi-fator (MFA)',
-      'Controle granular de permissões'
-    ]
+    title: "SSO Empresarial",
+    description: "Single Sign-On para máxima segurança corporativa",
+    icon: Key,
+    gradient: "from-purple-500 to-cyan-400"
   },
   {
-    icon: <HardDrive className="w-6 h-6" />,
-    title: 'Backups Automáticos',
-    description: 'Seus dados sempre protegidos e recuperáveis',
-    details: [
-      'Backup incremental a cada 6 horas',
-      'Retenção de 90 dias automática',
-      'Teste de recuperação mensal',
-      'Geo-redundância em 3 regiões'
-    ]
+    title: "Backups Automáticos",
+    description: "Backups criptografados a cada 15 minutos",
+    icon: HardDrive,
+    gradient: "from-fuchsia-500 to-purple-500"
   }
-];
+]
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1
-    }
-  }
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: "easeOut"
-    }
-  }
-};
-
-export function SecuritySection({ features = defaultFeatures }: SecuritySectionProps) {
+export function SecuritySection() {
   return (
-    <section className="py-20 bg-muted/50">
-      <div className="container mx-auto px-4">
-        {/* Header */}
+    <section className="py-16 relative overflow-hidden bg-gradient-to-b from-slate-950 to-black">
+      {/* Ultra Premium Background */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_70%,rgba(34,197,94,0.1),transparent_50%)]" />
+
+      <div className="container relative z-10 px-6">
+        {/* Premium Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Segurança de Nível Bancário
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 px-4 py-2 bg-violet-500/10 border border-violet-500/20 rounded-full mb-6"
+          >
+            <Shield className="w-4 h-4 text-violet-400" />
+            <span className="text-sm text-violet-400 font-medium">Segurança Empresarial</span>
+          </motion.div>
+
+          <h2 className="text-4xl md:text-6xl font-black mb-6 text-white leading-tight">
+            Seus dados protegidos com{" "}
+            <span className="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
+              segurança militar
+            </span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Seus dados protegidos pelas mais rigorosas práticas de segurança e conformidade
+          <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+            Certificações internacionais e tecnologia de ponta para proteger o que mais importa
           </p>
         </motion.div>
 
-        {/* Security Features Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          {features.map((feature, index) => (
+        {/* Ultra Premium Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {securityFeatures.map((feature, index) => (
             <motion.div
               key={index}
-              variants={itemVariants}
-              className="group"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              whileHover={{ y: -8, scale: 1.02 }}
+              className="group relative"
             >
-              <div className="bg-card border rounded-2xl p-6 h-full transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-                {/* Icon */}
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                  <div className="text-primary">
-                    {feature.icon}
-                  </div>
-                </div>
+              {/* Magic UI Card */}
+              <div className="relative p-8 bg-black/40 backdrop-blur-2xl border border-white/10 rounded-3xl hover:bg-black/60 transition-all duration-700 overflow-hidden text-center">
+                {/* Animated Background */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-10 transition-all duration-700 rounded-3xl`} />
 
-                {/* Title & Description */}
-                <h3 className="font-semibold text-lg mb-2 text-foreground">
+                {/* Floating Icon */}
+                <motion.div
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  className={`w-20 h-20 bg-gradient-to-br ${feature.gradient} rounded-3xl flex items-center justify-center mb-6 mx-auto shadow-2xl`}
+                >
+                  <feature.icon className="w-10 h-10 text-white" />
+                </motion.div>
+
+                {/* Content */}
+                <h3 className="text-2xl font-black text-white mb-4 group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-300 group-hover:bg-clip-text group-hover:text-transparent transition-all duration-500">
                   {feature.title}
                 </h3>
-                <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
+                <p className="text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors duration-500">
                   {feature.description}
                 </p>
 
-                {/* Details */}
-                <ul className="space-y-2">
-                  {feature.details.map((detail, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
-                      <span className="text-xs text-muted-foreground leading-relaxed">
-                        {detail}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                {/* Check Icon */}
+                <motion.div
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  transition={{ delay: index * 0.1 + 0.3 }}
+                  className="absolute top-4 right-4"
+                >
+                  <CheckCircle className="w-6 h-6 text-green-400" />
+                </motion.div>
+
+                {/* Glow Effect */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-5 transition-all duration-700 rounded-3xl blur-xl`} />
+
+                {/* Corner Sparkle */}
+                <div className="absolute bottom-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                  <Sparkles className="w-4 h-4 text-white/50" />
+                </div>
               </div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Certifications */}
+        {/* Bottom Trust Indicators */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
           className="text-center mt-16"
         >
-          <div className="bg-card border rounded-2xl p-8 max-w-4xl mx-auto">
-            <h3 className="font-semibold text-lg mb-4">
-              Certificações e Conformidade
-            </h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-sm text-muted-foreground">
-              <div className="text-center">
-                <div className="font-medium text-foreground">LGPD</div>
-                <div>Lei Geral de Proteção de Dados</div>
-              </div>
-              <div className="text-center">
-                <div className="font-medium text-foreground">ISO 27001</div>
-                <div>Gestão de Segurança da Informação</div>
-              </div>
-              <div className="text-center">
-                <div className="font-medium text-foreground">SOC 2</div>
-                <div>Controles de Segurança</div>
-              </div>
-              <div className="text-center">
-                <div className="font-medium text-foreground">99.9%</div>
-                <div>Uptime Garantido</div>
-              </div>
+          <div className="flex flex-wrap justify-center items-center gap-8 text-gray-400">
+            <div className="flex items-center gap-2">
+              <Shield className="w-5 h-5 text-green-400" />
+              <span>ISO 27001</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Lock className="w-5 h-5 text-blue-400" />
+              <span>SOC 2 Type II</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <CheckCircle className="w-5 h-5 text-purple-400" />
+              <span>LGPD Compliant</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Database className="w-5 h-5 text-orange-400" />
+              <span>99.9% Uptime SLA</span>
             </div>
           </div>
         </motion.div>
       </div>
     </section>
-  );
+  )
 }

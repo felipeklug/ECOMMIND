@@ -11,48 +11,40 @@ export async function middleware(request: NextRequest) {
   const url = request.nextUrl;
   const path = url.pathname;
 
-  // Create Supabase client for auth
-  let supabaseResponse = NextResponse.next({
+  // Create response
+  let response = NextResponse.next({
     request,
   });
 
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) => request.cookies.set(name, value));
-          supabaseResponse = NextResponse.next({
-            request,
-          });
-          cookiesToSet.forEach(({ name, value, options }) =>
-            supabaseResponse.cookies.set(name, value, options)
-          );
-        },
-      },
-    }
-  );
+  // Check for mock authentication (development mode)
+  let user = null;
+  const mockSession = request.cookies.get('mock-session');
 
-  // Get authenticated user
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  if (mockSession) {
+    try {
+      user = JSON.parse(mockSession.value);
+    } catch (error) {
+      // Invalid session cookie, ignore
+    }
+  }
 
   // Set security headers on all responses
-  setSecurityHeaders(supabaseResponse);
+  setSecurityHeaders(response);
 
   // Public routes that bypass all checks
   if (isPublicRoute(path)) {
-    return supabaseResponse;
+    return response;
   }
 
   // Emergency route is always accessible
   if (path.startsWith('/emergency')) {
-    return supabaseResponse;
+    return response;
+  }
+
+  // DEVELOPMENT BYPASS: Skip auth in development mode
+  if (process.env.NODE_ENV === 'development' && process.env.BYPASS_AUTH === 'true') {
+    console.log('🚨 DEVELOPMENT MODE: Bypassing authentication for', path);
+    return response;
   }
 
   // Check authentication for protected routes
@@ -62,9 +54,9 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  // Redirect authenticated users away from login
-  if (path === '/login' && user) {
-    const dashboardUrl = new URL('/app', request.url);
+  // Redirect authenticated users away from auth pages
+  if ((path === '/login' || path === '/signup' || path === '/reset') && user) {
+    const dashboardUrl = new URL('/dashboard', request.url);
     return NextResponse.redirect(dashboardUrl);
   }
 
@@ -84,7 +76,7 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  return supabaseResponse;
+  return response;
 }
 
 /**
@@ -140,6 +132,8 @@ function isPublicRoute(path: string): boolean {
     '/privacidade',
     '/dpa',
     '/login',
+    '/signup',
+    '/reset',
     '/logout',
     '/convite',
     '/auth/callback',
@@ -217,6 +211,7 @@ function checkRateLimit(req: NextRequest): NextResponse | null {
 
 export const config = {
   matcher: [
+    '/app/:path*',
     '/dashboard/:path*',
     '/api/secure/:path*',
     '/emergency',

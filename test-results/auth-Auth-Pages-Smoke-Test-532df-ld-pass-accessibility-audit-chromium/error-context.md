@@ -1,0 +1,41 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e5]: E
+      - heading "Criar conta" [level=3] [ref=e6]
+      - paragraph [ref=e7]: Comece sua jornada com o ECOMMIND
+    - generic [ref=e8]:
+      - generic [ref=e9]:
+        - generic [ref=e10]:
+          - generic [ref=e11]: Nome completo
+          - textbox "Nome completo" [ref=e12]
+        - generic [ref=e13]:
+          - generic [ref=e14]: Email
+          - textbox "Email" [ref=e15]
+        - generic [ref=e16]:
+          - generic [ref=e17]: Senha
+          - textbox "Senha" [ref=e18]
+        - generic [ref=e19]:
+          - generic [ref=e20]: Confirmar senha
+          - textbox "Confirmar senha" [ref=e21]
+        - generic [ref=e22]:
+          - checkbox "Aceito os termos de uso e política de privacidade" [ref=e23]
+          - generic [ref=e24]:
+            - text: Aceito os
+            - link "termos de uso" [ref=e25] [cursor=pointer]:
+              - /url: "#"
+            - text: e
+            - link "política de privacidade" [ref=e26] [cursor=pointer]:
+              - /url: "#"
+        - button "Criar conta" [ref=e27] [cursor=pointer]
+      - paragraph [ref=e29]:
+        - text: Já tem uma conta?
+        - link "Entrar" [ref=e30] [cursor=pointer]:
+          - /url: /login
+  - button "Open Next.js Dev Tools" [ref=e36] [cursor=pointer]:
+    - img [ref=e37] [cursor=pointer]
+  - alert [ref=e40]
+```

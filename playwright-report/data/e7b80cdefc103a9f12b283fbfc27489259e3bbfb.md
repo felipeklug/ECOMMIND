@@ -1,0 +1,750 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e4]:
+      - link "ECOMMIND" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - img [ref=e7] [cursor=pointer]
+        - generic [ref=e9] [cursor=pointer]: ECOMMIND
+      - navigation [ref=e10]:
+        - link "Módulos" [ref=e11] [cursor=pointer]:
+          - /url: "#modulos"
+          - text: Módulos
+        - link "Como Funciona" [ref=e12] [cursor=pointer]:
+          - /url: "#como-funciona"
+          - text: Como Funciona
+        - link "Preços" [ref=e13] [cursor=pointer]:
+          - /url: "#precos"
+          - text: Preços
+        - link "FAQ" [ref=e14] [cursor=pointer]:
+          - /url: "#faq"
+          - text: FAQ
+      - generic [ref=e15]:
+        - link "Entrar" [ref=e16] [cursor=pointer]:
+          - /url: /login
+          - button "Entrar" [ref=e17] [cursor=pointer]
+        - link "Teste Grátis" [ref=e18] [cursor=pointer]:
+          - /url: /signup
+          - button "Teste Grátis" [ref=e19] [cursor=pointer]
+  - main [ref=e20]:
+    - generic [ref=e29]:
+      - heading "Nunca mais perca venda por falta de resposta" [level=1] [ref=e31]:
+        - generic [ref=e32]: Nunca mais perca venda por
+        - generic [ref=e33]: falta de resposta
+      - paragraph [ref=e35]: Unifique seus atendimentos e automatize respostas com IA no WhatsApp, Shopee, Mercado Livre e e-mail — tudo num só lugar.
+      - generic [ref=e38]:
+        - img [ref=e39]
+        - generic [ref=e41]: Transforme conversas em vendas automáticas
+      - link "Começar teste grátis" [ref=e43] [cursor=pointer]:
+        - /url: /signup
+        - button "Começar teste grátis" [active] [ref=e44] [cursor=pointer]:
+          - generic [ref=e46] [cursor=pointer]:
+            - text: Começar teste grátis
+            - img [ref=e47] [cursor=pointer]
+      - paragraph [ref=e50]: ✓ Configuração em 15 minutos • ✓ Sem cartão de crédito • ✓ Suporte 24/7
+    - generic [ref=e57]:
+      - generic [ref=e58]:
+        - generic [ref=e59]:
+          - img [ref=e60]
+          - generic [ref=e62]: Módulos Inteligentes
+        - heading "Ecossistema completo para seu crescimento" [level=2] [ref=e63]:
+          - text: Ecossistema completo para
+          - generic [ref=e64]: seu crescimento
+        - paragraph [ref=e65]: Cada módulo foi pensado para resolver problemas reais do seu e-commerce
+      - generic [ref=e66]:
+        - generic [ref=e68]:
+          - img [ref=e71]
+          - heading "Core" [level=3] [ref=e75]
+          - paragraph [ref=e76]: Base completa para gestão do seu e-commerce com dashboards inteligentes e relatórios em tempo real
+          - generic [ref=e77]:
+            - generic [ref=e78]:
+              - img [ref=e79]
+              - generic [ref=e82]: Dashboard em tempo real
+            - generic [ref=e83]:
+              - img [ref=e84]
+              - generic [ref=e87]: Relatórios avançados
+            - generic [ref=e88]:
+              - img [ref=e89]
+              - generic [ref=e92]: Gestão de estoque
+            - generic [ref=e93]:
+              - img [ref=e94]
+              - generic [ref=e97]: Controle financeiro
+          - generic [ref=e98]:
+            - generic [ref=e99]: Explorar módulo
+            - img [ref=e100]
+          - img [ref=e103]
+        - generic [ref=e106]:
+          - img [ref=e109]
+          - heading "Chat 360" [level=3] [ref=e111]
+          - paragraph [ref=e112]: Atendimento unificado com IA em todos os canais - WhatsApp, Shopee, ML e e-mail
+          - generic [ref=e113]:
+            - generic [ref=e114]:
+              - img [ref=e115]
+              - generic [ref=e118]: IA conversacional
+            - generic [ref=e119]:
+              - img [ref=e120]
+              - generic [ref=e123]: Multi-canais
+            - generic [ref=e124]:
+              - img [ref=e125]
+              - generic [ref=e128]: Automação 24/7
+            - generic [ref=e129]:
+              - img [ref=e130]
+              - generic [ref=e133]: Histórico unificado
+          - generic [ref=e134]:
+            - generic [ref=e135]: Explorar módulo
+            - img [ref=e136]
+          - img [ref=e139]
+        - generic [ref=e142]:
+          - img [ref=e145]
+          - heading "Inteligência de Vendas" [level=3] [ref=e155]
+          - paragraph [ref=e156]: BI avançado e insights para aumentar vendas com previsões e análises preditivas
+          - generic [ref=e157]:
+            - generic [ref=e158]:
+              - img [ref=e159]
+              - generic [ref=e162]: Análise preditiva
+            - generic [ref=e163]:
+              - img [ref=e164]
+              - generic [ref=e167]: Insights automáticos
+            - generic [ref=e168]:
+              - img [ref=e169]
+              - generic [ref=e172]: Alertas inteligentes
+            - generic [ref=e173]:
+              - img [ref=e174]
+              - generic [ref=e177]: Otimização de preços
+          - generic [ref=e178]:
+            - generic [ref=e179]: Explorar módulo
+            - img [ref=e180]
+          - img [ref=e183]
+        - generic [ref=e186]:
+          - img [ref=e189]
+          - heading "Planejamento" [level=3] [ref=e193]
+          - paragraph [ref=e194]: Gestão estratégica e planejamento de crescimento com metas e KPIs automatizados
+          - generic [ref=e195]:
+            - generic [ref=e196]:
+              - img [ref=e197]
+              - generic [ref=e200]: Metas automáticas
+            - generic [ref=e201]:
+              - img [ref=e202]
+              - generic [ref=e205]: KPIs em tempo real
+            - generic [ref=e206]:
+              - img [ref=e207]
+              - generic [ref=e210]: Planejamento estratégico
+            - generic [ref=e211]:
+              - img [ref=e212]
+              - generic [ref=e215]: Forecasting
+          - generic [ref=e216]:
+            - generic [ref=e217]: Explorar módulo
+            - img [ref=e218]
+          - img [ref=e221]
+        - generic [ref=e224]:
+          - img [ref=e227]
+          - heading "Marketing Ads" [level=3] [ref=e230]
+          - paragraph [ref=e231]: Automação e otimização de campanhas publicitárias com ROI maximizado
+          - generic [ref=e232]:
+            - generic [ref=e233]:
+              - img [ref=e234]
+              - generic [ref=e237]: Campanhas automáticas
+            - generic [ref=e238]:
+              - img [ref=e239]
+              - generic [ref=e242]: Otimização de ROI
+            - generic [ref=e243]:
+              - img [ref=e244]
+              - generic [ref=e247]: A/B Testing
+            - generic [ref=e248]:
+              - img [ref=e249]
+              - generic [ref=e252]: Multi-plataforma
+          - generic [ref=e253]:
+            - generic [ref=e254]: Explorar módulo
+            - img [ref=e255]
+          - img [ref=e258]
+        - generic [ref=e261]:
+          - img [ref=e264]
+          - heading "Operações" [level=3] [ref=e266]
+          - paragraph [ref=e267]: Automação de processos e operações do dia a dia com workflows inteligentes
+          - generic [ref=e268]:
+            - generic [ref=e269]:
+              - img [ref=e270]
+              - generic [ref=e273]: Workflows automáticos
+            - generic [ref=e274]:
+              - img [ref=e275]
+              - generic [ref=e278]: Integração total
+            - generic [ref=e279]:
+              - img [ref=e280]
+              - generic [ref=e283]: Processos otimizados
+            - generic [ref=e284]:
+              - img [ref=e285]
+              - generic [ref=e288]: Eficiência máxima
+          - generic [ref=e289]:
+            - generic [ref=e290]: Explorar módulo
+            - img [ref=e291]
+          - img [ref=e294]
+    - generic [ref=e300]:
+      - generic [ref=e301]:
+        - generic [ref=e302]:
+          - img [ref=e303]
+          - generic [ref=e305]: Por que escolher o ECOMMIND?
+        - heading "A única plataforma que une tudo" [level=2] [ref=e306]:
+          - text: A única plataforma que
+          - generic [ref=e307]: une tudo
+        - paragraph [ref=e308]: BI, automação e gestão em uma experiência premium que seus concorrentes não têm
+      - generic [ref=e309]:
+        - generic [ref=e311]:
+          - img [ref=e314]
+          - heading "Chat 360 com IA" [level=3] [ref=e316]
+          - paragraph [ref=e317]: Todos os seus canais em um só lugar. Em poucas semanas, a IA aprende com você e responde 24/7 no WhatsApp, Shopee, Mercado Livre e e-mail.
+          - generic [ref=e318]:
+            - generic [ref=e319]: Explorar recurso
+            - img [ref=e320]
+        - generic [ref=e323]:
+          - img [ref=e326]
+          - heading "Gestão simples" [level=3] [ref=e328]
+          - paragraph [ref=e329]: Pedidos, estoque e atendimento sem complicação — tudo numa tela só.
+          - generic [ref=e330]:
+            - generic [ref=e331]: Explorar recurso
+            - img [ref=e332]
+        - generic [ref=e335]:
+          - img [ref=e338]
+          - heading "Inteligência prática" [level=3] [ref=e348]
+          - paragraph [ref=e349]: Descubra produtos parados, os que mais vendem e receba alertas antes de perder dinheiro.
+          - generic [ref=e350]:
+            - generic [ref=e351]: Explorar recurso
+            - img [ref=e352]
+        - generic [ref=e355]:
+          - img [ref=e358]
+          - heading "Rápido de usar" [level=3] [ref=e360]
+          - paragraph [ref=e361]: Configuração guiada e interface que sua equipe entende em minutos.
+          - generic [ref=e362]:
+            - generic [ref=e363]: Explorar recurso
+            - img [ref=e364]
+        - generic [ref=e367]:
+          - img [ref=e370]
+          - heading "Segurança de verdade" [level=3] [ref=e372]
+          - paragraph [ref=e373]: Criptografia, LGPD e auditoria. Seus dados protegidos em nível empresarial.
+          - generic [ref=e374]:
+            - generic [ref=e375]: Explorar recurso
+            - img [ref=e376]
+        - generic [ref=e379]:
+          - img [ref=e382]
+          - heading "Melhor custo-benefício" [level=3] [ref=e384]
+          - paragraph [ref=e385]: Mais resultado com menos esforço. Sem letrinhas miúdas.
+          - generic [ref=e386]:
+            - generic [ref=e387]: Explorar recurso
+            - img [ref=e388]
+    - generic [ref=e392]:
+      - generic [ref=e393]:
+        - generic [ref=e394]:
+          - img [ref=e395]
+          - generic [ref=e397]: Processo Simples
+        - heading "Como funciona" [level=2] [ref=e398]:
+          - text: Como
+          - generic [ref=e399]: funciona
+      - generic [ref=e400]:
+        - generic [ref=e401]:
+          - generic [ref=e402]: "1"
+          - paragraph [ref=e404]: Conectar ERP & Canais — Bling, Shopee, Mercado Livre e WhatsApp.
+          - img [ref=e405]
+        - generic [ref=e407]:
+          - generic [ref=e408]: "2"
+          - paragraph [ref=e410]: Onboarding & Preferências — metas, alertas e preferências do seu negócio.
+          - img [ref=e411]
+        - generic [ref=e413]:
+          - generic [ref=e414]: "3"
+          - paragraph [ref=e416]: Sincronizar Dados — histórico e tempo real.
+          - img [ref=e417]
+        - generic [ref=e419]:
+          - generic [ref=e420]: "4"
+          - paragraph [ref=e422]: IA Gera Respostas — aprende com você e assume o atendimento 24/7.
+          - img [ref=e423]
+        - generic [ref=e425]:
+          - generic [ref=e426]: "5"
+          - paragraph [ref=e428]: Missões & Resultados — você acompanha o que muda no caixa.
+    - generic [ref=e431]:
+      - generic [ref=e432]:
+        - generic [ref=e433]:
+          - img [ref=e434]
+          - generic [ref=e436]: Resultados Comprovados
+        - heading "Resultados reais" [level=2] [ref=e437]:
+          - text: Resultados
+          - generic [ref=e438]: reais
+      - generic [ref=e439]:
+        - generic [ref=e441]:
+          - img [ref=e443]
+          - generic [ref=e446]: "-30%"
+          - heading "Tempo de Atendimento" [level=3] [ref=e447]
+          - paragraph [ref=e448]: Redução no tempo de resposta
+        - generic [ref=e451]:
+          - img [ref=e453]
+          - generic [ref=e456]: +12%
+          - heading "Aumento da Margem" [level=3] [ref=e457]
+          - paragraph [ref=e458]: Melhoria na rentabilidade
+        - generic [ref=e461]:
+          - img [ref=e463]
+          - generic [ref=e467]: "-25%"
+          - heading "Ruptura de Estoque" [level=3] [ref=e468]
+          - paragraph [ref=e469]: Redução de produtos em falta
+        - generic [ref=e472]:
+          - img [ref=e474]
+          - generic [ref=e476]: +28%
+          - heading "Crescimento em Vendas" [level=3] [ref=e477]
+          - paragraph [ref=e478]: Aumento no faturamento
+        - generic [ref=e481]:
+          - img [ref=e483]
+          - generic [ref=e485]: +35%
+          - heading "Produtividade" [level=3] [ref=e486]
+          - paragraph [ref=e487]: Aumento na eficiência
+        - generic [ref=e490]:
+          - img [ref=e492]
+          - generic [ref=e496]: +45%
+          - heading "ROI de Campanhas" [level=3] [ref=e497]
+          - paragraph [ref=e498]: Melhoria no retorno
+    - generic [ref=e503]:
+      - generic [ref=e504]:
+        - generic [ref=e505]:
+          - img [ref=e506]
+          - generic [ref=e508]: Resultados Comprovados
+        - heading "Números que realmente importam" [level=2] [ref=e509]:
+          - text: Números que
+          - generic [ref=e510]: realmente importam
+        - paragraph [ref=e511]: Dados reais de empresas que transformaram seus resultados com o ECOMMIND
+      - generic [ref=e512]:
+        - generic [ref=e514]:
+          - img [ref=e517]
+          - generic [ref=e522]: 500+
+          - heading "Empresas ativas" [level=3] [ref=e523]
+          - paragraph [ref=e524]: Confiando no ECOMMIND para crescer
+          - img [ref=e527]
+        - generic [ref=e530]:
+          - img [ref=e533]
+          - generic [ref=e536]: 23%
+          - heading "Aumento médio de margem" [level=3] [ref=e537]
+          - paragraph [ref=e538]: Resultado comprovado em 6 meses
+          - img [ref=e541]
+        - generic [ref=e544]:
+          - img [ref=e547]
+          - generic [ref=e550]: 20h/sem
+          - heading "Tempo economizado" [level=3] [ref=e551]
+          - paragraph [ref=e552]: Por usuário com automação IA
+          - img [ref=e555]
+        - generic [ref=e558]:
+          - img [ref=e561]
+          - generic [ref=e565]: 94%
+          - heading "Precisão de previsões" [level=3] [ref=e566]
+          - paragraph [ref=e567]: IA treinada com dados reais
+          - img [ref=e570]
+        - generic [ref=e573]:
+          - img [ref=e576]
+          - generic [ref=e578]: 340%
+          - heading "ROI médio em 12 meses" [level=3] [ref=e579]
+          - paragraph [ref=e580]: Retorno garantido do investimento
+          - img [ref=e583]
+        - generic [ref=e586]:
+          - img [ref=e589]
+          - generic [ref=e591]: 99.9%
+          - heading "Uptime garantido" [level=3] [ref=e592]
+          - paragraph [ref=e593]: Disponibilidade empresarial
+          - img [ref=e596]
+    - generic [ref=e600]:
+      - generic [ref=e601]:
+        - generic [ref=e602]:
+          - img [ref=e603]
+          - generic [ref=e605]: Depoimentos
+        - heading "O que nossos clientes dizem" [level=2] [ref=e606]:
+          - text: O que nossos
+          - generic [ref=e607]: clientes dizem
+      - generic [ref=e608]:
+        - generic [ref=e610]:
+          - img [ref=e611]
+          - generic [ref=e614]:
+            - img [ref=e615]
+            - img [ref=e617]
+            - img [ref=e619]
+            - img [ref=e621]
+            - img [ref=e623]
+          - paragraph [ref=e625]: "\"O ECOMMIND transformou nossa operação. Agora conseguimos responder todos os clientes 24/7 e nossas vendas aumentaram 40% em 3 meses.\""
+          - generic [ref=e626]:
+            - generic [ref=e627]: Carlos Silva
+            - generic [ref=e628]: CEO
+            - generic [ref=e629]: TechStore
+        - generic [ref=e632]:
+          - img [ref=e633]
+          - generic [ref=e636]:
+            - img [ref=e637]
+            - img [ref=e639]
+            - img [ref=e641]
+            - img [ref=e643]
+            - img [ref=e645]
+          - paragraph [ref=e647]: "\"A IA realmente aprende! Em 2 semanas já estava respondendo como se fosse nossa equipe. Economizamos 20 horas por semana.\""
+          - generic [ref=e648]:
+            - generic [ref=e649]: Ana Costa
+            - generic [ref=e650]: Diretora Comercial
+            - generic [ref=e651]: ModaFashion
+        - generic [ref=e654]:
+          - img [ref=e655]
+          - generic [ref=e658]:
+            - img [ref=e659]
+            - img [ref=e661]
+            - img [ref=e663]
+            - img [ref=e665]
+            - img [ref=e667]
+          - paragraph [ref=e669]: "\"Integração perfeita com o Bling. Todos os dados sincronizados e relatórios que realmente ajudam a tomar decisões.\""
+          - generic [ref=e670]:
+            - generic [ref=e671]: Roberto Lima
+            - generic [ref=e672]: Gerente de Operações
+            - generic [ref=e673]: ElectroMax
+    - generic [ref=e679]:
+      - generic [ref=e680]:
+        - generic [ref=e681]:
+          - img [ref=e682]
+          - generic [ref=e684]: Planos transparentes
+        - heading "Planos que crescem com você" [level=2] [ref=e685]:
+          - text: Planos que
+          - generic [ref=e686]: crescem com você
+        - paragraph [ref=e687]: Todos os planos incluem 14 dias grátis • Sem cartão de crédito • Cancele quando quiser
+        - generic [ref=e688]:
+          - generic [ref=e689]: Mensal
+          - button [ref=e690] [cursor=pointer]
+          - generic [ref=e693]: Anual (2 meses grátis)
+      - generic [ref=e694]:
+        - generic [ref=e696]:
+          - img [ref=e698]
+          - generic [ref=e700]:
+            - heading "Starter" [level=3] [ref=e701]
+            - paragraph [ref=e702]: Perfeito para começar
+            - generic [ref=e703]:
+              - generic [ref=e704]:
+                - generic [ref=e705]: R$
+                - generic [ref=e706]: "97"
+                - generic [ref=e707]: /mês
+              - paragraph [ref=e708]: 1 GB • 500 tickets/mês
+            - list [ref=e709]:
+              - listitem [ref=e710]:
+                - img [ref=e712]
+                - generic [ref=e714]: 2 usuários
+              - listitem [ref=e715]:
+                - img [ref=e717]
+                - generic [ref=e719]: Bling ERP integrado
+              - listitem [ref=e720]:
+                - img [ref=e722]
+                - generic [ref=e724]: WhatsApp Business
+              - listitem [ref=e725]:
+                - img [ref=e727]
+                - generic [ref=e729]: Core + BI Básico
+              - listitem [ref=e730]:
+                - img [ref=e732]
+                - generic [ref=e734]: Suporte por email
+            - link "Começar Grátis" [ref=e736] [cursor=pointer]:
+              - /url: /signup
+              - button "Começar Grátis" [ref=e737] [cursor=pointer]
+        - generic [ref=e739]:
+          - generic [ref=e741]: ⭐ Mais Popular
+          - generic [ref=e742]:
+            - img [ref=e745]
+            - generic [ref=e747]:
+              - heading "Professional" [level=3] [ref=e748]
+              - paragraph [ref=e749]: Mais vendido
+              - generic [ref=e750]:
+                - generic [ref=e751]:
+                  - generic [ref=e752]: R$
+                  - generic [ref=e753]: "197"
+                  - generic [ref=e754]: /mês
+                - paragraph [ref=e755]: 5 GB • 2.000 tickets/mês
+              - list [ref=e756]:
+                - listitem [ref=e757]:
+                  - img [ref=e759]
+                  - generic [ref=e761]: 5 usuários
+                - listitem [ref=e762]:
+                  - img [ref=e764]
+                  - generic [ref=e766]: Todas integrações principais
+                - listitem [ref=e767]:
+                  - img [ref=e769]
+                  - generic [ref=e771]: IA avançada 24/7
+                - listitem [ref=e772]:
+                  - img [ref=e774]
+                  - generic [ref=e776]: Todos os módulos
+                - listitem [ref=e777]:
+                  - img [ref=e779]
+                  - generic [ref=e781]: Suporte prioritário
+                - listitem [ref=e782]:
+                  - img [ref=e784]
+                  - generic [ref=e786]: Onboarding guiado
+              - link "Testar Grátis" [ref=e788] [cursor=pointer]:
+                - /url: /signup
+                - button "Testar Grátis" [ref=e789] [cursor=pointer]
+        - generic [ref=e792]:
+          - img [ref=e794]
+          - generic [ref=e799]:
+            - heading "Scale" [level=3] [ref=e800]
+            - paragraph [ref=e801]: Para empresas em crescimento
+            - generic [ref=e802]:
+              - generic [ref=e803]:
+                - generic [ref=e804]: R$
+                - generic [ref=e805]: "397"
+                - generic [ref=e806]: /mês
+              - paragraph [ref=e807]: 20 GB • 10.000 tickets/mês
+            - list [ref=e808]:
+              - listitem [ref=e809]:
+                - img [ref=e811]
+                - generic [ref=e813]: 15 usuários
+              - listitem [ref=e814]:
+                - img [ref=e816]
+                - generic [ref=e818]: APIs customizadas
+              - listitem [ref=e819]:
+                - img [ref=e821]
+                - generic [ref=e823]: White-label disponível
+              - listitem [ref=e824]:
+                - img [ref=e826]
+                - generic [ref=e828]: Gerente de sucesso dedicado
+              - listitem [ref=e829]:
+                - img [ref=e831]
+                - generic [ref=e833]: SLA 99.9%
+              - listitem [ref=e834]:
+                - img [ref=e836]
+                - generic [ref=e838]: Treinamento personalizado
+            - link "Começar Agora" [ref=e840] [cursor=pointer]:
+              - /url: /contact
+              - button "Começar Agora" [ref=e841] [cursor=pointer]
+    - generic [ref=e846]:
+      - generic [ref=e847]:
+        - generic [ref=e848]:
+          - img [ref=e849]
+          - generic [ref=e851]: Segurança Empresarial
+        - heading "Seus dados protegidos com segurança militar" [level=2] [ref=e852]:
+          - text: Seus dados protegidos com
+          - generic [ref=e853]: segurança militar
+        - paragraph [ref=e854]: Certificações internacionais e tecnologia de ponta para proteger o que mais importa
+      - generic [ref=e855]:
+        - generic [ref=e857]:
+          - img [ref=e860]
+          - heading "Conformidade LGPD" [level=3] [ref=e862]
+          - paragraph [ref=e863]: 100% em conformidade com a Lei Geral de Proteção de Dados
+          - generic:
+            - img
+          - img [ref=e866]
+        - generic [ref=e869]:
+          - img [ref=e872]
+          - heading "Criptografia AES-256" [level=3] [ref=e875]
+          - paragraph [ref=e876]: Criptografia militar para proteger todos os seus dados
+          - generic:
+            - img
+          - img [ref=e879]
+        - generic [ref=e882]:
+          - img [ref=e885]
+          - heading "RLS" [level=3] [ref=e888]
+          - paragraph [ref=e889]: Row Level Security para isolamento total de dados
+          - generic:
+            - img
+          - img [ref=e892]
+        - generic [ref=e895]:
+          - img [ref=e898]
+          - heading "Logs Seguros" [level=3] [ref=e902]
+          - paragraph [ref=e903]: Auditoria completa de todas as ações do sistema
+          - generic:
+            - img
+          - img [ref=e906]
+        - generic [ref=e909]:
+          - img [ref=e912]
+          - heading "SSO Empresarial" [level=3] [ref=e916]
+          - paragraph [ref=e917]: Single Sign-On para máxima segurança corporativa
+          - generic:
+            - img
+          - img [ref=e920]
+        - generic [ref=e923]:
+          - img [ref=e926]
+          - heading "Backups Automáticos" [level=3] [ref=e928]
+          - paragraph [ref=e929]: Backups criptografados a cada 15 minutos
+          - generic:
+            - img
+          - img [ref=e932]
+      - generic [ref=e935]:
+        - generic [ref=e936]:
+          - img [ref=e937]
+          - generic [ref=e939]: ISO 27001
+        - generic [ref=e940]:
+          - img [ref=e941]
+          - generic [ref=e944]: SOC 2 Type II
+        - generic [ref=e945]:
+          - img [ref=e946]
+          - generic [ref=e949]: LGPD Compliant
+        - generic [ref=e950]:
+          - img [ref=e951]
+          - generic [ref=e955]: 99.9% Uptime SLA
+    - generic [ref=e959]:
+      - generic [ref=e960]:
+        - generic [ref=e961]:
+          - img [ref=e962]
+          - generic [ref=e965]: Dúvidas Frequentes
+        - heading "Perguntas Frequentes" [level=2] [ref=e966]:
+          - text: Perguntas
+          - generic [ref=e967]: Frequentes
+        - paragraph [ref=e968]: Tudo que você precisa saber sobre o ECOMMIND
+      - generic [ref=e969]:
+        - button "Como funciona a integração com o Bling?" [ref=e972] [cursor=pointer]:
+          - heading "Como funciona a integração com o Bling?" [level=3] [ref=e973] [cursor=pointer]
+          - img [ref=e975] [cursor=pointer]
+        - button "Quanto tempo leva para configurar?" [ref=e978] [cursor=pointer]:
+          - heading "Quanto tempo leva para configurar?" [level=3] [ref=e979] [cursor=pointer]
+          - img [ref=e981] [cursor=pointer]
+        - button "A IA realmente aprende com meu negócio?" [ref=e984] [cursor=pointer]:
+          - heading "A IA realmente aprende com meu negócio?" [level=3] [ref=e985] [cursor=pointer]
+          - img [ref=e987] [cursor=pointer]
+        - button "Posso cancelar a qualquer momento?" [ref=e990] [cursor=pointer]:
+          - heading "Posso cancelar a qualquer momento?" [level=3] [ref=e991] [cursor=pointer]
+          - img [ref=e993] [cursor=pointer]
+        - button "Há limite de mensagens no WhatsApp?" [ref=e996] [cursor=pointer]:
+          - heading "Há limite de mensagens no WhatsApp?" [level=3] [ref=e997] [cursor=pointer]
+          - img [ref=e999] [cursor=pointer]
+        - button "Como funciona o suporte técnico?" [ref=e1002] [cursor=pointer]:
+          - heading "Como funciona o suporte técnico?" [level=3] [ref=e1003] [cursor=pointer]
+          - img [ref=e1005] [cursor=pointer]
+        - button "Meus dados ficam seguros?" [ref=e1008] [cursor=pointer]:
+          - heading "Meus dados ficam seguros?" [level=3] [ref=e1009] [cursor=pointer]
+          - img [ref=e1011] [cursor=pointer]
+        - button "Posso testar antes de pagar?" [ref=e1014] [cursor=pointer]:
+          - heading "Posso testar antes de pagar?" [level=3] [ref=e1015] [cursor=pointer]
+          - img [ref=e1017] [cursor=pointer]
+      - generic [ref=e1019]:
+        - heading "Ainda tem dúvidas?" [level=3] [ref=e1020]
+        - paragraph [ref=e1021]: Nossa equipe está pronta para ajudar você a escolher o melhor plano e configurar sua conta.
+        - generic [ref=e1022]:
+          - link "Enviar Email" [ref=e1023] [cursor=pointer]:
+            - /url: mailto:contato@ecommind.com.br
+          - link "WhatsApp" [ref=e1024] [cursor=pointer]:
+            - /url: https://wa.me/5511999999999
+    - generic [ref=e1032]:
+      - generic [ref=e1033]:
+        - img [ref=e1034]
+        - generic [ref=e1036]: Transforme seu negócio hoje
+      - heading "Chega de perder vendas" [level=2] [ref=e1037]:
+        - generic [ref=e1038]: Chega de
+        - generic [ref=e1039]: perder vendas
+      - paragraph [ref=e1040]:
+        - text: Deixe a ECOMMIND responder por você 24/7 e
+        - generic [ref=e1041]: transforme cada conversa em venda
+      - generic [ref=e1042]:
+        - generic [ref=e1043]:
+          - img [ref=e1045]
+          - generic [ref=e1050]:
+            - generic [ref=e1051]: 500+ empresas
+            - generic [ref=e1052]: confiam na ECOMMIND
+        - generic [ref=e1053]:
+          - img [ref=e1055]
+          - generic [ref=e1057]:
+            - generic [ref=e1058]: 28% aumento
+            - generic [ref=e1059]: médio em vendas
+        - generic [ref=e1060]:
+          - img [ref=e1062]
+          - generic [ref=e1064]:
+            - generic [ref=e1065]: 99.9% uptime
+            - generic [ref=e1066]: garantido
+      - link "Começar teste grátis agora" [ref=e1068] [cursor=pointer]:
+        - /url: /signup
+        - button "Começar teste grátis agora" [ref=e1069] [cursor=pointer]:
+          - generic [ref=e1071] [cursor=pointer]:
+            - img [ref=e1072] [cursor=pointer]
+            - text: Começar teste grátis agora
+            - img [ref=e1074] [cursor=pointer]
+      - generic [ref=e1076]:
+        - generic [ref=e1079]: 14 dias grátis
+        - generic [ref=e1082]: Sem cartão de crédito
+        - generic [ref=e1085]: Suporte 24/7
+        - generic [ref=e1088]: Cancele quando quiser
+  - contentinfo [ref=e1090]:
+    - generic [ref=e1091]:
+      - generic [ref=e1093]:
+        - generic [ref=e1094]:
+          - link "ECOMMIND" [ref=e1095] [cursor=pointer]:
+            - /url: /
+            - img [ref=e1097] [cursor=pointer]
+            - generic [ref=e1099] [cursor=pointer]: ECOMMIND
+          - paragraph [ref=e1100]: Transforme seu e-commerce com inteligência artificial. Automatize vendas, unifique canais e maximize lucros.
+          - generic [ref=e1101]:
+            - generic [ref=e1102]:
+              - img [ref=e1103]
+              - generic [ref=e1106]: contato@ecommind.com.br
+            - generic [ref=e1107]:
+              - img [ref=e1108]
+              - generic [ref=e1110]: +55 (11) 9999-9999
+            - generic [ref=e1111]:
+              - img [ref=e1112]
+              - generic [ref=e1115]: São Paulo, SP - Brasil
+        - generic [ref=e1116]:
+          - heading "Produto" [level=3] [ref=e1117]
+          - list [ref=e1118]:
+            - listitem [ref=e1119]:
+              - link "Funcionalidades" [ref=e1120] [cursor=pointer]:
+                - /url: "#modulos"
+            - listitem [ref=e1121]:
+              - link "Preços" [ref=e1122] [cursor=pointer]:
+                - /url: "#precos"
+            - listitem [ref=e1123]:
+              - link "Integrações" [ref=e1124] [cursor=pointer]:
+                - /url: /integrations
+            - listitem [ref=e1125]:
+              - link "API" [ref=e1126] [cursor=pointer]:
+                - /url: /docs
+        - generic [ref=e1127]:
+          - heading "Empresa" [level=3] [ref=e1128]
+          - list [ref=e1129]:
+            - listitem [ref=e1130]:
+              - link "Sobre" [ref=e1131] [cursor=pointer]:
+                - /url: /sobre
+            - listitem [ref=e1132]:
+              - link "Blog" [ref=e1133] [cursor=pointer]:
+                - /url: /blog
+            - listitem [ref=e1134]:
+              - link "Carreiras" [ref=e1135] [cursor=pointer]:
+                - /url: /careers
+            - listitem [ref=e1136]:
+              - link "Contato" [ref=e1137] [cursor=pointer]:
+                - /url: /contato
+        - generic [ref=e1138]:
+          - heading "Suporte" [level=3] [ref=e1139]
+          - list [ref=e1140]:
+            - listitem [ref=e1141]:
+              - link "Central de Ajuda" [ref=e1142] [cursor=pointer]:
+                - /url: /help
+            - listitem [ref=e1143]:
+              - link "Documentação" [ref=e1144] [cursor=pointer]:
+                - /url: /docs
+            - listitem [ref=e1145]:
+              - link "Status" [ref=e1146] [cursor=pointer]:
+                - /url: /status
+            - listitem [ref=e1147]:
+              - link "Comunidade" [ref=e1148] [cursor=pointer]:
+                - /url: /community
+        - generic [ref=e1149]:
+          - heading "Legal" [level=3] [ref=e1150]
+          - list [ref=e1151]:
+            - listitem [ref=e1152]:
+              - link "Privacidade" [ref=e1153] [cursor=pointer]:
+                - /url: /privacy
+            - listitem [ref=e1154]:
+              - link "Termos" [ref=e1155] [cursor=pointer]:
+                - /url: /terms
+            - listitem [ref=e1156]:
+              - link "Cookies" [ref=e1157] [cursor=pointer]:
+                - /url: /cookies
+            - listitem [ref=e1158]:
+              - link "LGPD" [ref=e1159] [cursor=pointer]:
+                - /url: /lgpd
+      - generic [ref=e1161]:
+        - paragraph [ref=e1162]: © 2025 ECOMMIND. Todos os direitos reservados.
+        - generic [ref=e1163]:
+          - link [ref=e1164] [cursor=pointer]:
+            - /url: https://instagram.com/ecommind
+            - img [ref=e1165] [cursor=pointer]
+          - link [ref=e1168] [cursor=pointer]:
+            - /url: https://linkedin.com/company/ecommind
+            - img [ref=e1169] [cursor=pointer]
+          - link [ref=e1173] [cursor=pointer]:
+            - /url: https://twitter.com/ecommind
+            - img [ref=e1174] [cursor=pointer]
+        - generic [ref=e1176]:
+          - generic [ref=e1177]: SSL Seguro
+          - generic [ref=e1179]: LGPD Compliant
+  - button "Open Next.js Dev Tools" [ref=e1186] [cursor=pointer]:
+    - img [ref=e1187] [cursor=pointer]
+  - alert [ref=e1190]
+```

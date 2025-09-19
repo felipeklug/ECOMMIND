@@ -1,0 +1,170 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - button [ref=e5] [cursor=pointer]:
+        - img [ref=e6] [cursor=pointer]
+      - button "Habilitar auto-colapso" [ref=e9] [cursor=pointer]:
+        - img [ref=e10] [cursor=pointer]
+      - generic [ref=e12]:
+        - generic [ref=e14]: E
+        - generic [ref=e15]:
+          - heading "ECOMMIND" [level=1] [ref=e16]
+          - paragraph [ref=e17]: Business Intelligence
+      - generic [ref=e21]:
+        - link "Dashboard" [ref=e23] [cursor=pointer]:
+          - /url: /app
+          - img [ref=e25] [cursor=pointer]
+          - generic [ref=e30] [cursor=pointer]: Dashboard
+        - link "Analytics" [ref=e32] [cursor=pointer]:
+          - /url: /app/analytics
+          - img [ref=e34] [cursor=pointer]
+          - generic [ref=e36] [cursor=pointer]: Analytics
+        - link "Vendas" [ref=e38] [cursor=pointer]:
+          - /url: /app/sales
+          - img [ref=e40] [cursor=pointer]
+          - generic [ref=e43] [cursor=pointer]: Vendas
+        - generic [ref=e44]:
+          - button "Calculadoras" [ref=e45] [cursor=pointer]:
+            - img [ref=e47] [cursor=pointer]
+            - generic [ref=e49] [cursor=pointer]: Calculadoras
+            - img [ref=e51] [cursor=pointer]
+          - generic [ref=e54]:
+            - link "Mercado Livre" [ref=e56] [cursor=pointer]:
+              - /url: /app/sales/calculators/mercado-livre
+              - generic [ref=e57] [cursor=pointer]: Mercado Livre
+            - link "Shopee" [ref=e59] [cursor=pointer]:
+              - /url: /app/sales/calculators/shopee
+              - generic [ref=e60] [cursor=pointer]: Shopee
+            - link "Amazon FBA Classic" [ref=e62] [cursor=pointer]:
+              - /url: /app/sales/calculators/amazon-fba-classic
+              - generic [ref=e63] [cursor=pointer]: Amazon FBA Classic
+            - link "Amazon FBA Onsite" [ref=e65] [cursor=pointer]:
+              - /url: /app/sales/calculators/amazon-fba-onsite
+              - generic [ref=e66] [cursor=pointer]: Amazon FBA Onsite
+            - link "Shein" [ref=e68] [cursor=pointer]:
+              - /url: /app/sales/calculators/shein
+              - generic [ref=e69] [cursor=pointer]: Shein
+        - link "Pedidos 12" [ref=e71] [cursor=pointer]:
+          - /url: /app/sales/orders
+          - img [ref=e73] [cursor=pointer]
+          - generic [ref=e77] [cursor=pointer]: Pedidos
+          - generic [ref=e78] [cursor=pointer]: "12"
+        - link "Produtos" [ref=e80] [cursor=pointer]:
+          - /url: /app/sales/products
+          - img [ref=e82] [cursor=pointer]
+          - generic [ref=e86] [cursor=pointer]: Produtos
+        - link "Marketing" [ref=e88] [cursor=pointer]:
+          - /url: /app/marketing
+          - generic [ref=e89] [cursor=pointer]: Marketing
+        - link "Financeiro" [ref=e91] [cursor=pointer]:
+          - /url: /app/financial
+          - img [ref=e93] [cursor=pointer]
+          - generic [ref=e95] [cursor=pointer]: Financeiro
+        - link "Estoque LOW" [ref=e97] [cursor=pointer]:
+          - /url: /app/operations/inventory
+          - img [ref=e99] [cursor=pointer]
+          - generic [ref=e103] [cursor=pointer]: Estoque
+          - generic [ref=e104] [cursor=pointer]: LOW
+        - link "Atendimento 8" [ref=e106] [cursor=pointer]:
+          - /url: /app/customer-service/tickets
+          - img [ref=e108] [cursor=pointer]
+          - generic [ref=e110] [cursor=pointer]: Atendimento
+          - generic [ref=e111] [cursor=pointer]: "8"
+        - button "Integrações" [ref=e113] [cursor=pointer]:
+          - img [ref=e115] [cursor=pointer]
+          - generic [ref=e118] [cursor=pointer]: Integrações
+          - img [ref=e120] [cursor=pointer]
+        - link "Relatórios" [ref=e123] [cursor=pointer]:
+          - /url: /app/reports
+          - img [ref=e125] [cursor=pointer]
+          - generic [ref=e128] [cursor=pointer]: Relatórios
+        - link "Configurações" [ref=e130] [cursor=pointer]:
+          - /url: /app/settings
+          - generic [ref=e131] [cursor=pointer]: Configurações
+      - generic [ref=e133] [cursor=pointer]:
+        - img [ref=e135] [cursor=pointer]
+        - generic [ref=e138] [cursor=pointer]:
+          - paragraph [ref=e139] [cursor=pointer]: João Silva
+          - paragraph [ref=e140] [cursor=pointer]: Admin
+    - generic [ref=e142]:
+      - banner [ref=e143]:
+        - generic [ref=e144]:
+          - heading "Dashboard" [level=1] [ref=e147]
+          - generic [ref=e149]:
+            - img [ref=e150]
+            - textbox "Buscar produtos, pedidos, clientes..." [ref=e153]
+          - generic [ref=e154]:
+            - generic [ref=e155]:
+              - button [ref=e156] [cursor=pointer]:
+                - img [ref=e157] [cursor=pointer]
+              - generic [ref=e160]: "3"
+            - button [ref=e161] [cursor=pointer]:
+              - img [ref=e162] [cursor=pointer]
+            - generic [ref=e165]:
+              - generic [ref=e167]: JS
+              - generic [ref=e168]:
+                - paragraph [ref=e169]: João Silva
+                - paragraph [ref=e170]: Admin
+      - main [ref=e171]:
+        - generic [ref=e172]:
+          - generic [ref=e173]:
+            - heading "Dashboard" [level=1] [ref=e174]
+            - paragraph [ref=e175]: Visão geral do seu negócio e principais métricas
+          - generic [ref=e176]:
+            - generic [ref=e177]:
+              - heading "Vendas Hoje" [level=3] [ref=e179]
+              - generic [ref=e180]: R$ 12.450
+              - paragraph [ref=e181]: +15% em relação a ontem
+            - generic [ref=e182]:
+              - heading "Pedidos" [level=3] [ref=e184]
+              - generic [ref=e185]: "89"
+              - paragraph [ref=e186]: +7% em relação a ontem
+            - generic [ref=e187]:
+              - heading "Ticket Médio" [level=3] [ref=e189]
+              - generic [ref=e190]: R$ 140
+              - paragraph [ref=e191]: +2% em relação a ontem
+            - generic [ref=e192]:
+              - heading "Margem" [level=3] [ref=e194]
+              - generic [ref=e195]: 28%
+              - paragraph [ref=e196]: +1% em relação a ontem
+          - generic [ref=e197]:
+            - generic [ref=e198]:
+              - heading "Vendas por Canal" [level=3] [ref=e199]
+              - generic [ref=e200]:
+                - generic [ref=e201]:
+                  - generic [ref=e202]: Mercado Livre
+                  - generic [ref=e203]: R$ 7.200
+                - generic [ref=e204]:
+                  - generic [ref=e205]: Shopee
+                  - generic [ref=e206]: R$ 3.100
+                - generic [ref=e207]:
+                  - generic [ref=e208]: Site Próprio
+                  - generic [ref=e209]: R$ 2.150
+            - generic [ref=e210]:
+              - heading "Alertas Recentes" [level=3] [ref=e211]
+              - generic [ref=e212]:
+                - generic [ref=e215]:
+                  - paragraph [ref=e216]: Estoque baixo
+                  - paragraph [ref=e217]: Produto X com apenas 3 unidades
+                - generic [ref=e220]:
+                  - paragraph [ref=e221]: Margem baixa
+                  - paragraph [ref=e222]: Produto Y com margem de 12%
+                - generic [ref=e225]:
+                  - paragraph [ref=e226]: Nova oportunidade
+                  - paragraph [ref=e227]: Produto Z em alta no mercado
+  - generic [ref=e232] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e233] [cursor=pointer]:
+      - img [ref=e234] [cursor=pointer]
+    - generic [ref=e237] [cursor=pointer]:
+      - button "Open issues overlay" [ref=e238] [cursor=pointer]:
+        - generic [ref=e239] [cursor=pointer]:
+          - generic [ref=e240] [cursor=pointer]: "0"
+          - generic [ref=e241] [cursor=pointer]: "1"
+        - generic [ref=e242] [cursor=pointer]: Issue
+      - button "Collapse issues badge" [ref=e243] [cursor=pointer]:
+        - img [ref=e244] [cursor=pointer]
+  - alert [ref=e246]
+```

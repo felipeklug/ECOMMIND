@@ -1,0 +1,234 @@
+{
+  "prNumber": 2,
+  "title": "Onboarding Wizard - Configuração Inicial Completa",
+  "description": "Sistema completo de onboarding em 5 passos com validação Zod, persistência e integração com Design System",
+  "requiredFiles": [
+    "src/app/(onboarding)/onboarding/layout.tsx",
+    "src/app/(onboarding)/onboarding/page.tsx",
+    "src/features/onboarding/components/OnboardingShell.tsx",
+    "src/features/onboarding/components/StepCompany.tsx",
+    "src/features/onboarding/components/StepChannels.tsx",
+    "src/features/onboarding/components/StepGoals.tsx",
+    "src/features/onboarding/components/StepAIPrefs.tsx",
+    "src/features/onboarding/components/StepReview.tsx",
+    "src/features/onboarding/schemas.ts",
+    "src/features/onboarding/hooks/useOnboarding.ts",
+    "src/app/api/onboarding/save-step/route.ts",
+    "src/app/api/onboarding/complete/route.ts"
+  ],
+  "requiredRoutes": [
+    "/onboarding"
+  ],
+  "requiredComponents": [
+    "Button",
+    "Input",
+    "Select", 
+    "Switch",
+    "Badge",
+    "Card",
+    "Tooltip",
+    "Toast",
+    "Progress",
+    "Label",
+    "Textarea"
+  ],
+  "requiredEvents": [
+    "onboarding_step",
+    "onboarding_complete"
+  ],
+  "scope": "onboarding",
+  "deployRequired": true,
+  "features": [
+    {
+      "name": "Multi-step Wizard",
+      "description": "Wizard em 5 passos com navegação fluida",
+      "components": ["OnboardingShell", "Progress"],
+      "validation": "Zod schemas para cada step"
+    },
+    {
+      "name": "Company Profile",
+      "description": "Coleta informações básicas da empresa",
+      "components": ["StepCompany", "Input", "Select"],
+      "fields": ["name", "segment", "size", "phone", "address"]
+    },
+    {
+      "name": "Sales Channels",
+      "description": "Seleção de canais de venda",
+      "components": ["StepChannels", "Switch", "Badge"],
+      "channels": ["WhatsApp", "Mercado Livre", "Shopee", "Amazon", "Website", "Instagram", "Facebook"]
+    },
+    {
+      "name": "Goals & Alerts",
+      "description": "Configuração de metas e alertas",
+      "components": ["StepGoals", "Input", "Switch"],
+      "features": ["revenue_goals", "growth_targets", "priority_selection", "alert_preferences"]
+    },
+    {
+      "name": "AI Preferences",
+      "description": "Configuração do comportamento da IA",
+      "components": ["StepAIPrefs", "Switch", "Textarea"],
+      "features": ["automation_level", "response_style", "languages", "working_hours", "custom_prompts"]
+    },
+    {
+      "name": "Review & Complete",
+      "description": "Revisão final e conclusão",
+      "components": ["StepReview", "Card", "Badge"],
+      "features": ["data_review", "edit_navigation", "completion"]
+    }
+  ],
+  "designSystemCompliance": {
+    "tokens": {
+      "colors": ["--brand-primary-base", "--neutral-bg", "--neutral-surface", "--neutral-text", "--neutral-muted"],
+      "gradients": ["--gradient-brand-glow", "--gradient-hero-orbit"],
+      "spacing": ["consistent spacing scale"],
+      "typography": ["--font-display", "semantic text sizes"]
+    },
+    "components": {
+      "variants": ["all components use CVA variants"],
+      "states": ["hover", "active", "disabled", "loading"],
+      "accessibility": ["ARIA labels", "focus management", "semantic markup"]
+    },
+    "motion": {
+      "animations": ["stagger-list", "fade-in-up", "route-transition"],
+      "easing": ["cubic-bezier(0.2, 0.8, 0.2, 1)"],
+      "reducedMotion": ["prefers-reduced-motion support"]
+    }
+  },
+  "apiEndpoints": [
+    {
+      "path": "/api/onboarding/save-step",
+      "method": "POST",
+      "description": "Salva dados de um step específico",
+      "validation": "saveStepSchema",
+      "response": "success confirmation"
+    },
+    {
+      "path": "/api/onboarding/complete",
+      "method": "POST", 
+      "description": "Finaliza o onboarding completo",
+      "validation": "completeOnboardingSchema",
+      "response": "user data + next steps"
+    }
+  ],
+  "persistence": {
+    "localStorage": {
+      "key": "ecommind_onboarding",
+      "data": ["currentStep", "formData"],
+      "autoSave": "1 second debounce"
+    },
+    "api": {
+      "saveStep": "automatic on form change",
+      "complete": "manual on final submission"
+    }
+  },
+  "validation": {
+    "library": "Zod",
+    "schemas": [
+      "companySchema",
+      "channelsSchema", 
+      "goalsSchema",
+      "aiPrefsSchema",
+      "onboardingSchema",
+      "saveStepSchema",
+      "completeOnboardingSchema"
+    ],
+    "realTime": "form validation on change",
+    "errorHandling": "user-friendly error messages"
+  },
+  "analytics": {
+    "events": [
+      {
+        "name": "onboarding_step",
+        "trigger": "step navigation",
+        "data": ["step", "step_name"]
+      },
+      {
+        "name": "onboarding_complete", 
+        "trigger": "wizard completion",
+        "data": ["total_steps"]
+      }
+    ],
+    "implementation": "gtag integration"
+  },
+  "accessibility": {
+    "landmarks": ["main", "form", "navigation"],
+    "labels": ["all inputs have labels"],
+    "focusManagement": ["logical tab order", "focus visible"],
+    "screenReader": ["descriptive text", "status updates"],
+    "colorContrast": ["WCAG AA compliance"]
+  },
+  "performance": {
+    "codesplitting": ["dynamic imports for heavy components"],
+    "bundleSize": ["optimized for < 180KB"],
+    "rendering": ["server components where possible"],
+    "animations": ["optimized for 60fps"]
+  },
+  "testRequirements": {
+    "playwright": {
+      "routes": ["/onboarding"],
+      "checks": [
+        "wizard renders correctly",
+        "step navigation works",
+        "form validation works", 
+        "data persistence works",
+        "completion flow works",
+        "accessibility audit passes"
+      ]
+    },
+    "lighthouse": {
+      "performance": 90,
+      "accessibility": 95,
+      "bestPractices": 95,
+      "seo": 100
+    },
+    "unit": {
+      "hooks": ["useOnboarding"],
+      "schemas": ["all Zod schemas"],
+      "components": ["critical user flows"]
+    }
+  },
+  "qualityGates": {
+    "typescript": {
+      "strict": true,
+      "noErrors": true
+    },
+    "eslint": {
+      "maxWarnings": 0,
+      "noErrors": true
+    },
+    "designSystem": {
+      "tokensOnly": true,
+      "cvaVariants": true,
+      "noHardcodedColors": true
+    },
+    "accessibility": {
+      "axeScore": 100,
+      "manualTesting": "keyboard navigation"
+    }
+  },
+  "deployRules": {
+    "previewRequired": true,
+    "chromaticRequired": true,
+    "lighthouseRequired": true,
+    "allChecksPass": true,
+    "noBreakingChanges": true
+  },
+  "dependencies": {
+    "new": [
+      "react-hook-form",
+      "@hookform/resolvers",
+      "zod"
+    ],
+    "existing": [
+      "framer-motion",
+      "lucide-react",
+      "sonner"
+    ]
+  },
+  "documentation": {
+    "readme": "Usage instructions for onboarding wizard",
+    "schemas": "Zod schema documentation",
+    "api": "API endpoint documentation",
+    "components": "Component usage examples"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "framer": [
+    {
+      "file": "src/features/site/components/Hero.tsx",
+      "elements": [
+        {
+          "selector": "[data-hero]",
+          "animation": "stagger-fade-up",
+          "durationMs": 240,
+          "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+          "delay": 100
+        },
+        {
+          "selector": ".hero-title",
+          "animation": "fade-in-up",
+          "durationMs": 600,
+          "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+          "delay": 200
+        },
+        {
+          "selector": ".hero-cta",
+          "animation": "scale-in",
+          "durationMs": 360,
+          "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+          "delay": 400
+        }
+      ],
+      "reducedMotion": true
+    },
+    {
+      "file": "src/features/site/components/ModulesGrid.tsx",
+      "elements": [
+        {
+          "selector": "[data-section=\"modulos\"]",
+          "animation": "stagger-container",
+          "durationMs": 240,
+          "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+          "staggerChildren": 100
+        }
+      ],
+      "reducedMotion": true
+    },
+    {
+      "file": "src/features/site/components/PricingSection.tsx",
+      "elements": [
+        {
+          "selector": "[data-pricing]",
+          "animation": "fade-in-up",
+          "durationMs": 240,
+          "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+        },
+        {
+          "selector": ".pricing-card",
+          "animation": "hover-lift",
+          "durationMs": 120,
+          "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+          "trigger": "hover"
+        }
+      ],
+      "reducedMotion": true
+    },
+    {
+      "file": "src/app/(auth)/login/page.tsx",
+      "elements": [
+        {
+          "selector": ".login-form",
+          "animation": "fade-in-up",
+          "durationMs": 800,
+          "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+          "delay": 200
+        },
+        {
+          "selector": ".login-features",
+          "animation": "stagger-fade-up",
+          "durationMs": 600,
+          "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+          "delay": 500,
+          "staggerChildren": 100
+        }
+      ],
+      "reducedMotion": true
+    }
+  ],
+  "gsap": [
+    {
+      "file": "src/lib/animations/scroll.ts",
+      "triggers": ["#modulos", "#como-funciona", "#precos", "#faq"],
+      "performanceNotes": "debounce 16ms",
+      "animations": [
+        {
+          "trigger": "#modulos",
+          "animation": "fadeInUp",
+          "duration": 0.6,
+          "ease": "power2.out",
+          "stagger": 0.1
+        },
+        {
+          "trigger": "#precos",
+          "animation": "scaleIn",
+          "duration": 0.4,
+          "ease": "back.out(1.7)"
+        }
+      ]
+    }
+  ],
+  "lottie": [
+    {
+      "file": "public/lottie/hero-animation.json",
+      "usage": "hero-decoration",
+      "loop": true,
+      "autoplay": true,
+      "speed": 1,
+      "implementation": "lottie-react"
+    },
+    {
+      "file": "public/lottie/loading-spinner.json",
+      "usage": "loading-state",
+      "loop": true,
+      "autoplay": true,
+      "speed": 1.5,
+      "implementation": "lottie-react"
+    }
+  ],
+  "presets": {
+    "card": {
+      "name": "hover-lift",
+      "duration": 120,
+      "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "transform": "translateY(-2px) scale(1.01)"
+    },
+    "button": {
+      "name": "hover-lift",
+      "duration": 120,
+      "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "transform": "translateY(-1px)"
+    },
+    "modal": {
+      "name": "scale-in",
+      "duration": 240,
+      "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "transform": "scale(0.95) to scale(1)"
+    },
+    "page": {
+      "name": "page-transition",
+      "duration": 360,
+      "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "transform": "translateY(20px) to translateY(0)"
+    }
+  },
+  "reducedMotionSupport": {
+    "enabled": true,
+    "fallback": "instant",
+    "mediaQuery": "@media (prefers-reduced-motion: reduce)",
+    "implementation": "CSS and JS detection"
+  }
+}

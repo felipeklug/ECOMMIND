@@ -1,30 +1,14 @@
-import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
-import './globals.css'
+import type { Metadata } from 'next'
+import { ConditionalLayout } from '@/components/layout/ConditionalLayout'
+import { generateSiteMetadata, homepageStructuredData, productStructuredData } from '@/lib/seo/metadata'
+import '../styles/globals.css'
 
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-inter'
+export const metadata: Metadata = generateSiteMetadata({
+  title: 'ECOMMIND - Inteligência Artificial para E-commerce',
+  description: 'Transforme conversas em vendas automáticas com IA. Unifique WhatsApp, Mercado Livre, Shopee e mais. Teste grátis por 14 dias.',
+  keywords: ['ecommerce', 'inteligência artificial', 'whatsapp business', 'mercado livre', 'shopee', 'automação de vendas'],
+  ogImage: '/og-image.jpg'
 })
-
-export const metadata: Metadata = {
-  title: 'ECOMMIND - Gestão Inteligente para E-commerce',
-  description: 'A única plataforma que transforma seu WhatsApp no centro de comando do seu e-commerce, unindo BI em tempo real, gestão de equipe e alertas inteligentes numa experiência conversacional premium.',
-  keywords: ['ecommerce', 'bi', 'whatsapp', 'analytics', 'management', 'gestão', 'fintech', 'premium'],
-  authors: [{ name: 'ECOMMIND Team' }],
-  openGraph: {
-    title: 'ECOMMIND - Gestão Inteligente para E-commerce',
-    description: 'Transforme seu WhatsApp no centro de comando do seu e-commerce',
-    type: 'website',
-  }
-}
-
-export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  themeColor: '#0B0D17',
-}
 
 export default function RootLayout({
   children,
@@ -32,11 +16,29 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="pt-BR" className="light">
-      <body className={`${inter.variable} font-sans antialiased bg-gray-50 dark:bg-slate-900`}>
-        <div className="min-h-screen">
+    <html lang="pt-BR">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      </head>
+      <body className="min-h-screen bg-background font-inter antialiased">
+        {/* Structured Data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(homepageStructuredData),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(productStructuredData),
+          }}
+        />
+
+        <ConditionalLayout>
           {children}
-        </div>
+        </ConditionalLayout>
       </body>
     </html>
   )

@@ -27,3 +27,6 @@ export async function createClient() {
     }
   )
 }
+
+// Alias for compatibility with existing code
+export const createSupabaseServerClient = createClient

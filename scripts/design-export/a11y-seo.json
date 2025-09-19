@@ -1,0 +1,203 @@
+{
+  "a11y": {
+    "landmarks": [
+      {
+        "type": "banner",
+        "element": "header",
+        "file": "src/components/site/HeaderSite.tsx",
+        "ariaLabel": "Site navigation"
+      },
+      {
+        "type": "main",
+        "element": "main",
+        "file": "src/app/layout.tsx",
+        "ariaLabel": "Main content"
+      },
+      {
+        "type": "contentinfo",
+        "element": "footer", 
+        "file": "src/components/site/FooterSite.tsx",
+        "ariaLabel": "Site footer"
+      },
+      {
+        "type": "region",
+        "element": "section",
+        "file": "src/features/site/components/PricingSection.tsx",
+        "ariaLabel": "Pricing plans"
+      },
+      {
+        "type": "region",
+        "element": "section",
+        "file": "src/features/site/components/FAQSection.tsx",
+        "ariaLabel": "Frequently asked questions"
+      }
+    ],
+    "ariaIssues": [
+      {
+        "file": "src/features/site/components/Hero.tsx",
+        "line": 85,
+        "rule": "button-name",
+        "severity": "warn",
+        "message": "Button should have accessible name"
+      },
+      {
+        "file": "src/components/ui/Button.tsx",
+        "line": 26,
+        "rule": "color-contrast",
+        "severity": "info",
+        "message": "Ensure sufficient color contrast for danger variant"
+      }
+    ],
+    "contrastChecks": [
+      {
+        "token": "--neutral-text on --neutral-bg",
+        "ratio": 21,
+        "pass": true,
+        "wcagLevel": "AAA"
+      },
+      {
+        "token": "--neutral-muted on --neutral-bg", 
+        "ratio": 7.2,
+        "pass": true,
+        "wcagLevel": "AA"
+      },
+      {
+        "token": "--brand-primary-base on --neutral-bg",
+        "ratio": 4.8,
+        "pass": true,
+        "wcagLevel": "AA"
+      },
+      {
+        "token": "--semantic-success on --neutral-bg",
+        "ratio": 5.1,
+        "pass": true,
+        "wcagLevel": "AA"
+      }
+    ],
+    "focusManagement": {
+      "focusRing": "2px solid var(--brand-1) with 2px offset",
+      "focusVisible": "Only visible when navigating with keyboard",
+      "skipLinks": "Not implemented",
+      "tabOrder": "Logical and sequential"
+    },
+    "screenReaderSupport": {
+      "ariaLabels": "Implemented on interactive elements",
+      "ariaDescribedBy": "Used for form validation",
+      "ariaExpanded": "Used in FAQ accordion",
+      "liveRegions": "Not implemented"
+    }
+  },
+  "seo": {
+    "metadata": {
+      "title": "ECOMMIND - Inteligência Artificial para E-commerce",
+      "description": "Transforme conversas em vendas automáticas com IA. Unifique WhatsApp, Mercado Livre, Shopee e mais. Teste grátis por 14 dias.",
+      "og": [
+        "og:title",
+        "og:description", 
+        "og:image",
+        "og:url",
+        "og:type",
+        "og:locale",
+        "og:site_name"
+      ],
+      "twitter": "summary_large_image",
+      "keywords": "ecommerce, inteligência artificial, whatsapp business, mercado livre, shopee, automação de vendas",
+      "canonical": "Dynamic based on route"
+    },
+    "sitemap": {
+      "exists": true,
+      "path": "src/app/sitemap.ts",
+      "dynamic": true,
+      "lastmod": "Auto-generated"
+    },
+    "robots": {
+      "exists": true,
+      "path": "src/app/robots.ts",
+      "rules": "index,follow for main pages"
+    },
+    "structuredData": [
+      {
+        "type": "Organization",
+        "file": "src/lib/seo/metadata.ts",
+        "line": 107,
+        "schema": "https://schema.org/Organization"
+      },
+      {
+        "type": "SoftwareApplication",
+        "file": "src/lib/seo/metadata.ts", 
+        "line": 136,
+        "schema": "https://schema.org/SoftwareApplication"
+      },
+      {
+        "type": "FAQPage",
+        "file": "src/lib/seo/metadata.ts",
+        "line": 160,
+        "schema": "https://schema.org/FAQPage"
+      }
+    ],
+    "links": {
+      "preconnect": [
+        "https://fonts.googleapis.com",
+        "https://fonts.gstatic.com"
+      ],
+      "canonical": "Dynamic per page",
+      "alternate": "Not implemented"
+    },
+    "performance": {
+      "imageOptimization": "Next.js Image component",
+      "fontOptimization": "Google Fonts with display=swap",
+      "codesplitting": "Automatic with Next.js",
+      "bundleAnalysis": "Available via npm run analyze"
+    }
+  },
+  "analytics": {
+    "datalayerEvents": [
+      "hero_cta_click",
+      "hero_view", 
+      "module_view",
+      "module_click",
+      "pricing_view",
+      "plan_select",
+      "cta_click",
+      "faq_open",
+      "faq_close",
+      "login_attempt",
+      "login_success",
+      "signup_attempt",
+      "signup_success"
+    ],
+    "emitters": [
+      {
+        "file": "src/lib/analytics.ts",
+        "fn": "track",
+        "provider": "Custom implementation"
+      },
+      {
+        "file": "src/lib/analytics.ts",
+        "fn": "identify",
+        "provider": "Custom implementation"
+      }
+    ],
+    "gtag": {
+      "implemented": false,
+      "trackingId": "Not configured"
+    },
+    "customEvents": [
+      {
+        "name": "hero_cta_click",
+        "trigger": "Button click in hero section",
+        "data": ["button_text", "variant", "position"]
+      },
+      {
+        "name": "plan_select",
+        "trigger": "Pricing plan selection",
+        "data": ["plan_name", "price", "billing_cycle"]
+      },
+      {
+        "name": "faq_open",
+        "trigger": "FAQ accordion expansion",
+        "data": ["question_id", "question_text"]
+      }
+    ]
+  }
+}

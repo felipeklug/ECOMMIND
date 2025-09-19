@@ -1,187 +1,145 @@
 'use client'
 
-import { LucideIcon } from 'lucide-react'
-import { useState } from 'react'
+import { Card } from '@/components/ui/card'
+import { Skeleton } from '@/components/ui/skeleton'
+import { TrendingUp, TrendingDown, Minus, LucideIcon } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { motion } from 'framer-motion'
 
 interface MetricCardProps {
   title: string
-  value: string
-  change: string
-  changeType: 'positive' | 'negative' | 'neutral'
+  value: string | number
+  change?: number
+  changeLabel?: string
   icon: LucideIcon
-  period: string
-  onClick?: () => void
-  isLoading?: boolean
+  loading?: boolean
+  color?: 'blue' | 'green' | 'purple' | 'orange' | 'red'
+  format?: 'currency' | 'number' | 'percentage'
 }
 
 export function MetricCard({
   title,
   value,
   change,
-  changeType,
+  changeLabel,
   icon: Icon,
-  period,
-  onClick,
-  isLoading = false
+  loading = false,
+  color = 'blue',
+  format = 'number'
 }: MetricCardProps) {
-  const [isHovered, setIsHovered] = useState(false)
-
-  const getChangeColor = () => {
-    switch (changeType) {
-      case 'positive':
-        return 'text-success'
-      case 'negative':
-        return 'text-error'
-      default:
-        return 'text-text-secondary'
+  const formatValue = (val: string | number) => {
+    if (loading) return '---'
+    if (val === 0 || val === '0') return format === 'currency' ? 'R$ 0,00' : '0'
+    
+    if (format === 'currency' && typeof val === 'number') {
+      return new Intl.NumberFormat('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      }).format(val)
     }
+    
+    if (format === 'percentage' && typeof val === 'number') {
+      return `${val.toFixed(1)}%`
+    }
+    
+    return val.toString()
   }
 
   const getChangeIcon = () => {
-    if (changeType === 'positive') return '↗'
-    if (changeType === 'negative') return '↘'
-    return '→'
+    if (change === undefined || change === 0) return Minus
+    return change > 0 ? TrendingUp : TrendingDown
   }
 
-  if (isLoading) {
-    return (
-      <div className="card p-6 animate-pulse">
-        <div className="flex items-center justify-between mb-4">
-          <div className="w-10 h-10 bg-surface-subtle rounded-lg"></div>
-          <div className="w-16 h-6 bg-surface-subtle rounded"></div>
-        </div>
-        <div className="space-y-2">
-          <div className="w-20 h-8 bg-surface-subtle rounded"></div>
-          <div className="w-24 h-4 bg-surface-subtle rounded"></div>
-          <div className="w-16 h-3 bg-surface-subtle rounded"></div>
-        </div>
-      </div>
-    )
+  const getChangeColor = () => {
+    if (change === undefined || change === 0) return 'text-gray-500'
+    return change > 0 ? 'text-green-600' : 'text-red-600'
   }
+
+  const getIconColor = () => {
+    const colors = {
+      blue: 'text-blue-600 bg-blue-50',
+      green: 'text-green-600 bg-green-50',
+      purple: 'text-purple-600 bg-purple-50',
+      orange: 'text-orange-600 bg-orange-50',
+      red: 'text-red-600 bg-red-50'
+    }
+    return colors[color]
+  }
+
+  const ChangeIcon = getChangeIcon()
 
   return (
-    <div
-      className={`card p-6 cursor-pointer transition-all duration-200 ${
-        isHovered ? 'transform -translate-y-1' : ''
-      }`}
-      onClick={onClick}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      whileHover={{
+        y: -2,
+        transition: { duration: 0.2 }
+      }}
     >
-      <div className="flex items-center justify-between mb-4">
-        <div className="p-2 bg-accent-light rounded-lg">
-          <Icon className="w-5 h-5 text-accent" />
+      <Card className="relative overflow-hidden border-0 shadow-md bg-white group cursor-pointer">
+        {/* Subtle background */}
+        <div className={cn(
+          "absolute inset-0 opacity-5 group-hover:opacity-10 transition-opacity duration-300",
+          color === 'blue' && "bg-blue-500",
+          color === 'green' && "bg-green-500",
+          color === 'purple' && "bg-purple-500",
+          color === 'orange' && "bg-orange-500",
+          color === 'red' && "bg-red-500"
+        )} />
+
+        <div className="relative p-6 z-10">
+          <div className="flex items-center justify-between mb-6">
+            <div
+              className={cn(
+                "w-12 h-12 rounded-xl flex items-center justify-center shadow-sm",
+                color === 'blue' && "bg-blue-500",
+                color === 'green' && "bg-green-500",
+                color === 'purple' && "bg-purple-500",
+                color === 'orange' && "bg-orange-500",
+                color === 'red' && "bg-red-500"
+              )}
+            >
+              <Icon className="w-6 h-6 text-white" />
+            </div>
+
+            {change !== undefined && (
+              <div
+                className={cn(
+                  "flex items-center space-x-1 px-2 py-1 rounded-full text-xs font-medium",
+                  change > 0 && "bg-green-50 text-green-700",
+                  change < 0 && "bg-red-50 text-red-700",
+                  change === 0 && "bg-gray-50 text-gray-700"
+                )}
+              >
+                <ChangeIcon className="w-3 h-3" />
+                <span>{Math.abs(change).toFixed(1)}%</span>
+              </div>
+            )}
+          </div>
+
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-gray-600 uppercase tracking-wide">
+              {title}
+            </p>
+
+            {loading ? (
+              <Skeleton className="h-8 w-24" />
+            ) : (
+              <p className="text-3xl font-bold text-gray-900 tracking-tight">
+                {formatValue(value)}
+              </p>
+            )}
+
+            {changeLabel && (
+              <p className="text-xs text-gray-500">
+                {changeLabel}
+              </p>
+            )}
+          </div>
         </div>
-        <div className={`flex items-center gap-1 px-2 py-1 rounded-full text-caption font-medium ${
-          changeType === 'positive' 
-            ? 'bg-success-light text-success' 
-            : changeType === 'negative'
-            ? 'bg-error-light text-error'
-            : 'bg-surface-subtle text-text-secondary'
-        }`}>
-          <span className="text-xs">{getChangeIcon()}</span>
-          {change}
-        </div>
-      </div>
-      
-      <div className="space-y-1">
-        <h3 className="text-heading-2 font-semibold">{value}</h3>
-        <p className="text-body-small font-medium">{title}</p>
-        <p className="text-caption text-text-tertiary">{period}</p>
-      </div>
-
-      {/* Hover Effect */}
-      {isHovered && (
-        <div className="absolute inset-0 bg-gradient-to-r from-accent/5 to-transparent rounded-lg pointer-events-none" />
-      )}
-    </div>
-  )
-}
-
-// Skeleton para loading
-export function MetricCardSkeleton() {
-  return (
-    <div className="card p-6 animate-pulse">
-      <div className="flex items-center justify-between mb-4">
-        <div className="w-10 h-10 bg-surface-subtle rounded-lg"></div>
-        <div className="w-16 h-6 bg-surface-subtle rounded-full"></div>
-      </div>
-      <div className="space-y-2">
-        <div className="w-20 h-8 bg-surface-subtle rounded"></div>
-        <div className="w-24 h-4 bg-surface-subtle rounded"></div>
-        <div className="w-16 h-3 bg-surface-subtle rounded"></div>
-      </div>
-    </div>
-  )
-}
-
-// Variantes especiais
-export function MetricCardLarge({
-  title,
-  value,
-  change,
-  changeType,
-  icon: Icon,
-  period,
-  subtitle,
-  onClick
-}: MetricCardProps & { subtitle?: string }) {
-  return (
-    <div className="card p-8 cursor-pointer hover:shadow-lg transition-all duration-200" onClick={onClick}>
-      <div className="flex items-start justify-between mb-6">
-        <div className="p-3 bg-accent-light rounded-xl">
-          <Icon className="w-6 h-6 text-accent" />
-        </div>
-        <div className={`flex items-center gap-2 px-3 py-2 rounded-full text-body-small font-medium ${
-          changeType === 'positive' 
-            ? 'bg-success-light text-success' 
-            : changeType === 'negative'
-            ? 'bg-error-light text-error'
-            : 'bg-surface-subtle text-text-secondary'
-        }`}>
-          <span>{changeType === 'positive' ? '↗' : changeType === 'negative' ? '↘' : '→'}</span>
-          {change}
-        </div>
-      </div>
-      
-      <div className="space-y-2">
-        <h3 className="text-4xl font-bold text-text">{value}</h3>
-        <p className="text-heading-3 font-semibold">{title}</p>
-        {subtitle && <p className="text-body text-text-secondary">{subtitle}</p>}
-        <p className="text-caption text-text-tertiary">{period}</p>
-      </div>
-    </div>
-  )
-}
-
-// Card compacto para sidebar
-export function MetricCardCompact({
-  title,
-  value,
-  icon: Icon,
-  color = 'accent'
-}: {
-  title: string
-  value: string
-  icon: LucideIcon
-  color?: 'accent' | 'success' | 'warning' | 'error'
-}) {
-  const colorClasses = {
-    accent: 'bg-accent-light text-accent',
-    success: 'bg-success-light text-success',
-    warning: 'bg-warning-light text-warning',
-    error: 'bg-error-light text-error'
-  }
-
-  return (
-    <div className="flex items-center gap-3 p-3 bg-surface-subtle rounded-lg hover:bg-surface-hover transition-colors">
-      <div className={`p-2 rounded-lg ${colorClasses[color]}`}>
-        <Icon className="w-4 h-4" />
-      </div>
-      <div className="flex-1 min-w-0">
-        <p className="text-body font-semibold truncate">{value}</p>
-        <p className="text-caption text-text-tertiary truncate">{title}</p>
-      </div>
-    </div>
+      </Card>
+    </motion.div>
   )
 }

@@ -1,0 +1,177 @@
+{
+  "deadImports": [
+    {
+      "file": "src/features/site/components/Hero.tsx",
+      "import": "Play",
+      "refs": 0,
+      "line": 5,
+      "recommendation": "Remove unused Play icon import"
+    },
+    {
+      "file": "src/components/ui/Button.tsx",
+      "import": "React.ButtonHTMLAttributes",
+      "refs": 1,
+      "line": 6,
+      "recommendation": "Import is used, no action needed"
+    }
+  ],
+  "duplicateTokens": [
+    {
+      "token": "--brand-primary",
+      "defs": [
+        "src/styles/tokens.css:6",
+        "src/styles/tokens.css:145"
+      ],
+      "recommendation": "Consolidate brand primary definitions"
+    },
+    {
+      "token": "transition-brand",
+      "defs": [
+        "src/styles/tokens.css:259",
+        "src/styles/globals.css:125"
+      ],
+      "recommendation": "Use single source for transition definitions"
+    }
+  ],
+  "missingStates": [
+    {
+      "component": "Button",
+      "state": "loading",
+      "found": false,
+      "recommendation": "Add loading state with spinner"
+    },
+    {
+      "component": "Input",
+      "state": "success",
+      "found": false,
+      "recommendation": "Add success state for form validation"
+    },
+    {
+      "component": "Card",
+      "state": "selected",
+      "found": false,
+      "recommendation": "Add selected state for interactive cards"
+    }
+  ],
+  "inconsistentTokens": [
+    {
+      "category": "spacing",
+      "issue": "Missing space-7 token",
+      "recommendation": "Add --space-7: 28px for better spacing scale"
+    },
+    {
+      "category": "radius",
+      "issue": "No 3xl radius token",
+      "recommendation": "Add --radius-3xl: 32px for larger components"
+    },
+    {
+      "category": "shadows",
+      "issue": "Missing lg shadow between md and xl",
+      "recommendation": "Add --shadow-lg: 0 15px 40px rgba(124, 58, 237, 0.25)"
+    }
+  ],
+  "componentIssues": [
+    {
+      "component": "Button",
+      "issue": "Danger variant uses primary background",
+      "file": "src/components/ui/Button.tsx",
+      "line": 26,
+      "recommendation": "Create dedicated danger button styles"
+    },
+    {
+      "component": "Card",
+      "issue": "No hover state defined",
+      "file": "src/components/ui/Card.tsx",
+      "recommendation": "Add hover state with subtle lift effect"
+    }
+  ],
+  "accessibilityIssues": [
+    {
+      "type": "missing-aria-label",
+      "component": "Hero",
+      "file": "src/features/site/components/Hero.tsx",
+      "line": 85,
+      "recommendation": "Add aria-label to CTA buttons"
+    },
+    {
+      "type": "color-contrast",
+      "component": "Badge",
+      "file": "src/components/ui/Badge.tsx",
+      "recommendation": "Verify contrast ratios for all badge variants"
+    },
+    {
+      "type": "focus-management",
+      "component": "Modal",
+      "recommendation": "Implement focus trap for modal dialogs"
+    }
+  ],
+  "performanceIssues": [
+    {
+      "type": "large-bundle",
+      "component": "framer-motion",
+      "size": "~100kb",
+      "recommendation": "Consider lazy loading or tree shaking"
+    },
+    {
+      "type": "unused-css",
+      "file": "src/styles/globals.css",
+      "lines": "280-290",
+      "recommendation": "Remove unused scrollbar-hide utility"
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "high",
+      "category": "tokens",
+      "title": "Normalize radius tokens across all Cards",
+      "description": "All card components should use consistent radius-xl token",
+      "files": ["src/components/ui/Card.tsx", "src/features/site/components/*.tsx"]
+    },
+    {
+      "priority": "high", 
+      "category": "components",
+      "title": "Unify shadow usage (md/xl)",
+      "description": "Standardize shadow usage - md for hover states, xl for elevated components",
+      "files": ["src/styles/tokens.css", "src/components/ui/*.tsx"]
+    },
+    {
+      "priority": "medium",
+      "category": "motion",
+      "title": "Implement consistent animation presets",
+      "description": "Use motion presets from lib/motion.ts across all components",
+      "files": ["src/features/site/components/*.tsx"]
+    },
+    {
+      "priority": "medium",
+      "category": "accessibility",
+      "title": "Add comprehensive ARIA labels",
+      "description": "Ensure all interactive elements have proper ARIA labels",
+      "files": ["src/components/ui/*.tsx", "src/features/site/components/*.tsx"]
+    },
+    {
+      "priority": "low",
+      "category": "performance",
+      "title": "Optimize bundle size",
+      "description": "Implement code splitting for heavy libraries",
+      "files": ["package.json", "next.config.js"]
+    }
+  ],
+  "qualityScore": {
+    "overall": 85,
+    "breakdown": {
+      "tokenConsistency": 80,
+      "componentQuality": 88,
+      "accessibility": 75,
+      "performance": 90,
+      "maintainability": 85
+    }
+  },
+  "nextSteps": [
+    "Fix duplicate token definitions",
+    "Add missing component states (loading, success, selected)",
+    "Implement comprehensive ARIA labels",
+    "Standardize shadow and radius usage",
+    "Add focus management for modals",
+    "Optimize bundle size with code splitting"
+  ]
+}

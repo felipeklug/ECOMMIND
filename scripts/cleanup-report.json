@@ -1,0 +1,22 @@
+{
+  "timestamp": "2025-08-17T05:01:50.461Z",
+  "removedFiles": [],
+  "movedFiles": [],
+  "unusedImports": [],
+  "summary": {
+    "scannedDirectories": [
+      "src/components",
+      "src/utils",
+      "src/hooks",
+      "public"
+    ],
+    "totalRemovedFiles": 0,
+    "totalMovedFiles": 0,
+    "totalUnusedImports": 0,
+    "recommendations": [
+      "Run `pnpm run lint` to fix remaining issues",
+      "Review unused imports and remove if safe",
+      "Consider moving large components to separate files"
+    ]
+  }
+}

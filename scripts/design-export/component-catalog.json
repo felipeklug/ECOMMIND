@@ -1,0 +1,125 @@
+{
+  "atoms": [
+    {
+      "name": "Button",
+      "path": "src/components/ui/Button.tsx",
+      "variants": ["primary", "secondary", "ghost", "danger"],
+      "states": ["default", "hover", "active", "disabled", "loading"],
+      "props": [
+        { "name": "variant", "type": "union", "required": false },
+        { "name": "size", "type": "union", "required": false },
+        { "name": "asChild", "type": "boolean", "required": false },
+        { "name": "className", "type": "string", "required": false }
+      ],
+      "tokens_used": ["--gradient-brand-glow", "--glass-card-bg", "--radius-lg", "--duration-ui", "--easing-brand"],
+      "a11y": { "role": "button", "aria": ["aria-disabled"] }
+    },
+    {
+      "name": "Input",
+      "path": "src/components/ui/Input.tsx", 
+      "variants": ["default"],
+      "states": ["default", "focus", "disabled", "error"],
+      "props": [
+        { "name": "type", "type": "string", "required": false },
+        { "name": "placeholder", "type": "string", "required": false },
+        { "name": "disabled", "type": "boolean", "required": false }
+      ],
+      "tokens_used": ["--glass-card-bg", "--glass-card-border", "--radius-lg", "--text", "--text-muted", "--brand-1"],
+      "a11y": { "role": "textbox", "aria": ["aria-label", "aria-describedby"] }
+    },
+    {
+      "name": "Label",
+      "path": "src/components/ui/Label.tsx",
+      "variants": ["default"],
+      "states": ["default"],
+      "props": [
+        { "name": "htmlFor", "type": "string", "required": false }
+      ],
+      "tokens_used": ["--text", "--font-display"],
+      "a11y": { "role": "label", "aria": [] }
+    },
+    {
+      "name": "Badge",
+      "path": "src/components/ui/Badge.tsx",
+      "variants": ["default", "secondary", "success", "warning", "danger"],
+      "states": ["default"],
+      "props": [
+        { "name": "variant", "type": "union", "required": false }
+      ],
+      "tokens_used": ["--glass-chip-bg", "--glass-chip-border", "--radius-full", "--text-body-sm"],
+      "a11y": { "role": "status", "aria": [] }
+    }
+  ],
+  "molecules": [
+    {
+      "name": "Card",
+      "path": "src/components/ui/Card.tsx",
+      "variants": ["default", "glass", "elevated"],
+      "states": ["default", "hover"],
+      "props": [
+        { "name": "className", "type": "string", "required": false },
+        { "name": "children", "type": "ReactNode", "required": true }
+      ],
+      "tokens_used": ["--glass-card-bg", "--glass-card-border", "--radius-xl", "--blur-md"],
+      "a11y": { "role": "article", "aria": [] }
+    },
+    {
+      "name": "LoginForm",
+      "path": "src/features/auth/components/LoginForm.tsx",
+      "variants": ["default"],
+      "states": ["default", "loading", "error", "success"],
+      "props": [
+        { "name": "onSubmit", "type": "function", "required": false }
+      ],
+      "tokens_used": ["--glass-card-bg", "--gradient-brand-glow", "--radius-xl"],
+      "a11y": { "role": "form", "aria": ["aria-label"] }
+    }
+  ],
+  "organisms": [
+    {
+      "name": "Hero",
+      "path": "src/features/site/components/Hero.tsx",
+      "variants": ["rotating", "static"],
+      "states": ["default", "loading"],
+      "props": [],
+      "tokens_used": ["--gradient-hero-orbit", "--gradient-brand-glow", "--text-display-2xl", "--shadow-xl"],
+      "a11y": { "role": "banner", "aria": ["aria-label"] }
+    },
+    {
+      "name": "HeaderSite",
+      "path": "src/components/site/HeaderSite.tsx",
+      "variants": ["default", "transparent"],
+      "states": ["default", "scrolled"],
+      "props": [],
+      "tokens_used": ["--glass-card-bg", "--glass-card-border", "--blur-md"],
+      "a11y": { "role": "banner", "aria": ["aria-label"] }
+    },
+    {
+      "name": "FooterSite", 
+      "path": "src/components/site/FooterSite.tsx",
+      "variants": ["default"],
+      "states": ["default"],
+      "props": [],
+      "tokens_used": ["--surface", "--border", "--text-muted"],
+      "a11y": { "role": "contentinfo", "aria": [] }
+    },
+    {
+      "name": "PricingSection",
+      "path": "src/features/site/components/PricingSection.tsx",
+      "variants": ["default"],
+      "states": ["default"],
+      "props": [],
+      "tokens_used": ["--glass-card-bg", "--gradient-brand-glow", "--shadow-md"],
+      "a11y": { "role": "region", "aria": ["aria-label"] }
+    },
+    {
+      "name": "FAQSection",
+      "path": "src/features/site/components/FAQSection.tsx",
+      "variants": ["default"],
+      "states": ["default", "expanded"],
+      "props": [],
+      "tokens_used": ["--glass-card-bg", "--glass-card-border", "--radius-lg"],
+      "a11y": { "role": "region", "aria": ["aria-expanded", "aria-controls"] }
+    }
+  ]
+}

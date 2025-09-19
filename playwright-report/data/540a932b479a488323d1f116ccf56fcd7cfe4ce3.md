@@ -1,0 +1,70 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - link "Voltar" [ref=e7] [cursor=pointer]:
+      - /url: /
+      - img [ref=e8] [cursor=pointer]
+      - generic [ref=e10] [cursor=pointer]: Voltar
+    - generic [ref=e11]:
+      - generic [ref=e13]:
+        - heading "Bem-vindo ao Futuro das Vendas" [level=1] [ref=e14]:
+          - text: Bem-vindo ao
+          - generic [ref=e15]: Futuro das Vendas
+        - generic [ref=e16]:
+          - generic [ref=e17]:
+            - img [ref=e18]
+            - generic [ref=e20]: Mensagem do Dia
+          - paragraph [ref=e21]: "\"Transforme cada 'não' em combustível para o próximo 'sim'. Venda mais!\""
+        - generic [ref=e22]:
+          - generic [ref=e23]:
+            - generic [ref=e24]: ⚡
+            - generic [ref=e25]:
+              - generic [ref=e26]: Automação Completa
+              - paragraph [ref=e27]: Do lead ao pós-venda
+          - generic [ref=e28]:
+            - generic [ref=e29]: 🌐
+            - generic [ref=e30]:
+              - generic [ref=e31]: Integração Universal
+              - paragraph [ref=e32]: Conecta com tudo que você usa
+          - generic [ref=e33]:
+            - generic [ref=e34]: 🏆
+            - generic [ref=e35]:
+              - generic [ref=e36]: Resultados Garantidos
+              - paragraph [ref=e37]: ROI comprovado desde o dia 1
+      - generic [ref=e40]:
+        - generic [ref=e41]:
+          - heading "Entrar na conta" [level=2] [ref=e42]
+          - paragraph [ref=e43]: Acesse sua dashboard e continue vendendo
+        - generic [ref=e44]:
+          - generic [ref=e45]:
+            - button "Continuar com Google" [disabled]:
+              - img
+              - text: Continuar com Google
+            - generic [ref=e50]: Ou continue com email
+            - generic [ref=e51]:
+              - generic [ref=e52]:
+                - generic [ref=e53]: Email
+                - textbox "Email" [ref=e54]: test@example.com
+              - generic [ref=e55]:
+                - generic [ref=e56]: Senha
+                - textbox "Senha" [ref=e57]: password123
+              - button "Entrando..." [disabled]:
+                - img
+                - text: Entrando...
+          - generic [ref=e58]:
+            - link "Esqueci minha senha" [ref=e59] [cursor=pointer]:
+              - /url: /forgot-password
+            - generic [ref=e64]: ou
+            - link "Criar conta grátis" [ref=e65] [cursor=pointer]:
+              - /url: /signup
+              - generic [ref=e66] [cursor=pointer]: Criar conta grátis
+              - img [ref=e67] [cursor=pointer]
+        - generic [ref=e70]:
+          - generic [ref=e73]: Seguro
+          - generic [ref=e76]: Suporte 24/7
+  - button "Open Next.js Dev Tools" [ref=e82] [cursor=pointer]:
+    - img [ref=e83] [cursor=pointer]
+  - alert [ref=e86]
+```

@@ -1,0 +1,259 @@
+{
+  "prNumber": 4,
+  "title": "Dashboard Principal - Widgets Core + Feed ETL",
+  "description": "Dashboard completo com 5 widgets principais, feed ETL em tempo real e estados de loading/error/empty",
+  "requiredFiles": [
+    "src/app/(app)/page.tsx",
+    "src/features/dashboard/components/WidgetSalesToday.tsx",
+    "src/features/dashboard/components/WidgetOrdersToday.tsx",
+    "src/features/dashboard/components/WidgetStockOut.tsx",
+    "src/features/dashboard/components/WidgetTicketsOpen.tsx",
+    "src/features/dashboard/components/WidgetAIAlerts.tsx",
+    "src/features/dashboard/components/FeedETL.tsx",
+    "src/features/dashboard/hooks/useDashboard.ts",
+    "src/app/api/dashboard/summary/route.ts",
+    "src/app/api/dashboard/etl-feed/route.ts",
+    "src/components/ui/KpiStat.tsx",
+    "src/components/ui/Tooltip.tsx",
+    "src/components/ui/EmptyState.tsx",
+    "src/components/ui/ErrorState.tsx"
+  ],
+  "requiredRoutes": [
+    "/app"
+  ],
+  "requiredComponents": [
+    "Card",
+    "KpiStat",
+    "Badge",
+    "Tooltip",
+    "Skeleton",
+    "EmptyState",
+    "ErrorState",
+    "Button"
+  ],
+  "requiredEvents": [
+    "dashboard_view"
+  ],
+  "scope": "dashboard",
+  "deployRequired": true,
+  "features": [
+    {
+      "name": "KPI Widgets",
+      "description": "Widgets principais com métricas de negócio",
+      "components": ["WidgetSalesToday", "WidgetOrdersToday"],
+      "features": ["real_time_data", "comparison_metrics", "trend_indicators"]
+    },
+    {
+      "name": "Operational Widgets",
+      "description": "Widgets operacionais para gestão diária",
+      "components": ["WidgetStockOut", "WidgetTicketsOpen"],
+      "features": ["stock_alerts", "ticket_management", "priority_indicators"]
+    },
+    {
+      "name": "AI Insights",
+      "description": "Widget de alertas e insights da IA",
+      "components": ["WidgetAIAlerts"],
+      "features": ["ai_recommendations", "confidence_scores", "alert_categorization"]
+    },
+    {
+      "name": "ETL Feed",
+      "description": "Feed em tempo real de processos ETL",
+      "components": ["FeedETL"],
+      "features": ["real_time_status", "retry_mechanism", "progress_tracking"]
+    },
+    {
+      "name": "State Management",
+      "description": "Estados de loading, error e empty em todos os widgets",
+      "components": ["Skeleton", "EmptyState", "ErrorState"],
+      "features": ["loading_states", "error_handling", "empty_states", "retry_actions"]
+    }
+  ],
+  "designSystemCompliance": {
+    "tokens": {
+      "colors": ["--foreground", "--muted-foreground", "--card", "--border"],
+      "spacing": ["consistent grid system", "responsive breakpoints"],
+      "typography": ["semantic heading hierarchy"],
+      "effects": ["hover states", "focus indicators"]
+    },
+    "components": {
+      "variants": ["all components use design system variants"],
+      "states": ["loading", "error", "empty", "success"],
+      "accessibility": ["ARIA labels", "semantic markup", "keyboard navigation"]
+    },
+    "motion": {
+      "animations": ["stagger-list", "fade-in", "smooth transitions"],
+      "performance": ["optimized for 60fps", "reduced motion support"]
+    }
+  },
+  "apiEndpoints": [
+    {
+      "path": "/api/dashboard/summary",
+      "method": "GET",
+      "description": "Retorna resumo completo do dashboard",
+      "response": "DashboardSummary object",
+      "refreshInterval": "30 seconds"
+    },
+    {
+      "path": "/api/dashboard/etl-feed",
+      "method": "GET",
+      "description": "Retorna feed de processos ETL",
+      "response": "ETLFeedItem array",
+      "refreshInterval": "10 seconds"
+    },
+    {
+      "path": "/api/dashboard/etl-feed",
+      "method": "POST",
+      "description": "Executa ações no feed ETL (retry, start)",
+      "body": "{ action: string, itemId: string }",
+      "response": "success confirmation"
+    }
+  ],
+  "dataFlow": {
+    "realTime": {
+      "summary": "30 second refresh interval",
+      "etlFeed": "10 second refresh interval",
+      "lastUpdate": "timestamp tracking"
+    },
+    "caching": {
+      "swr": "stale-while-revalidate pattern",
+      "revalidation": "on focus and reconnect"
+    },
+    "errorHandling": {
+      "retry": "automatic retry mechanisms",
+      "fallback": "graceful degradation to cached data"
+    }
+  },
+  "widgets": {
+    "WidgetSalesToday": {
+      "type": "KPI",
+      "data": "sales metrics with comparison",
+      "states": ["loading", "success", "error"],
+      "features": ["trend_indicator", "percentage_change", "tooltip"]
+    },
+    "WidgetOrdersToday": {
+      "type": "KPI", 
+      "data": "order count with comparison",
+      "states": ["loading", "success", "error"],
+      "features": ["trend_indicator", "percentage_change", "tooltip"]
+    },
+    "WidgetStockOut": {
+      "type": "List",
+      "data": "products with low/zero stock",
+      "states": ["loading", "success", "error", "empty"],
+      "features": ["item_details", "channel_badges", "external_links"]
+    },
+    "WidgetTicketsOpen": {
+      "type": "List",
+      "data": "open support tickets",
+      "states": ["loading", "success", "error", "empty"],
+      "features": ["priority_indicators", "time_tracking", "channel_info"]
+    },
+    "WidgetAIAlerts": {
+      "type": "List",
+      "data": "AI-generated insights and alerts",
+      "states": ["loading", "success", "error", "empty"],
+      "features": ["confidence_scores", "alert_types", "time_stamps"]
+    },
+    "FeedETL": {
+      "type": "Feed",
+      "data": "ETL process status and history",
+      "states": ["loading", "success", "error", "empty"],
+      "features": ["real_time_status", "progress_bars", "retry_actions", "auto_refresh"]
+    }
+  },
+  "responsiveDesign": {
+    "mobile": "single column layout",
+    "tablet": "2 column grid for KPIs",
+    "desktop": "4 column grid with optimized spacing",
+    "breakpoints": ["sm: 640px", "md: 768px", "lg: 1024px", "xl: 1280px"]
+  },
+  "performance": {
+    "bundleSize": "optimized for < 200KB",
+    "renderTime": "< 1 second initial load",
+    "refreshRate": "30s for summary, 10s for ETL",
+    "animations": "60fps smooth transitions"
+  },
+  "analytics": {
+    "events": [
+      {
+        "name": "dashboard_view",
+        "trigger": "page load",
+        "data": ["page_title", "page_location"]
+      }
+    ],
+    "tracking": "gtag integration"
+  },
+  "accessibility": {
+    "landmarks": ["main dashboard grid", "widget sections"],
+    "labels": ["descriptive widget titles", "status indicators"],
+    "keyboard": ["tab navigation", "action buttons"],
+    "screenReader": ["status announcements", "data descriptions"],
+    "colorContrast": ["WCAG AA compliance"]
+  },
+  "testRequirements": {
+    "playwright": {
+      "routes": ["/app"],
+      "checks": [
+        "dashboard grid renders correctly",
+        "all widgets are visible",
+        "loading states work",
+        "error states work",
+        "refresh functionality works",
+        "ETL feed updates",
+        "accessibility audit passes"
+      ]
+    },
+    "lighthouse": {
+      "performance": 90,
+      "accessibility": 95,
+      "bestPractices": 95,
+      "seo": 100
+    },
+    "unit": {
+      "hooks": ["useDashboardSummary", "useETLFeed", "useRealTimeUpdates"],
+      "components": ["all widget components", "state components"],
+      "apis": ["dashboard summary", "ETL feed"]
+    }
+  },
+  "qualityGates": {
+    "typescript": {
+      "strict": true,
+      "noErrors": true
+    },
+    "designSystem": {
+      "tokensOnly": true,
+      "consistentSpacing": true,
+      "semanticMarkup": true
+    },
+    "performance": {
+      "bundleSize": "< 200KB",
+      "renderTime": "< 1s",
+      "animationFrameRate": "> 55fps"
+    },
+    "accessibility": {
+      "axeScore": 100,
+      "keyboardNavigation": true,
+      "screenReaderCompatible": true
+    }
+  },
+  "deployRules": {
+    "previewRequired": true,
+    "lighthouseRequired": true,
+    "allChecksPass": true,
+    "performanceThreshold": 90
+  },
+  "dependencies": {
+    "existing": [
+      "swr",
+      "framer-motion",
+      "lucide-react"
+    ],
+    "new": []
+  },
+  "documentation": {
+    "widgets": "Individual widget documentation",
+    "hooks": "Dashboard hooks usage guide",
+    "apis": "API endpoint documentation",
+    "states": "State management patterns"
+  }
+}

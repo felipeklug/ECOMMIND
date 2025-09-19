@@ -1,0 +1,153 @@
+{
+  "brand": {
+    "name": "ECOMMIND",
+    "palette": {
+      "primary": {
+        "base": "#7C3AED",
+        "accents": ["#A855F7", "#22D3EE"]
+      },
+      "neutral": {
+        "bg_dark": "#0B0B12",
+        "surface": "#121224",
+        "text_primary": "#FFFFFF",
+        "text_muted": "#B5B6C3",
+        "border": "#2A2B40"
+      },
+      "semantic": {
+        "success": "#22C55E",
+        "warning": "#F59E0B",
+        "danger": "#EF4444",
+        "info": "#38BDF8"
+      }
+    },
+    "gradients": [
+      {
+        "name": "brand-glow",
+        "value": "linear-gradient(135deg, #7C3AED 0%, #A855F7 50%, #22D3EE 100%)"
+      },
+      {
+        "name": "hero-orbit",
+        "value": "radial-gradient(1000px 500px at 70% -10%, rgba(124,58,237,.25), transparent 60%), radial-gradient(700px 350px at 15% 5%, rgba(168,85,247,.25), transparent 55%)"
+      }
+    ],
+    "typography": {
+      "display": "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+      "mono": "JetBrains Mono, ui-monospace, 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', monospace",
+      "scale": [
+        { "token": "display-2xl", "size": "80px", "lineHeight": "84px", "weight": 800 },
+        { "token": "display-xl", "size": "64px", "lineHeight": "68px", "weight": 800 },
+        { "token": "h1", "size": "48px", "lineHeight": "56px", "weight": 800 },
+        { "token": "h2", "size": "36px", "lineHeight": "44px", "weight": 700 },
+        { "token": "h3", "size": "28px", "lineHeight": "36px", "weight": 700 },
+        { "token": "h4", "size": "22px", "lineHeight": "30px", "weight": 700 },
+        { "token": "body-lg", "size": "18px", "lineHeight": "28px", "weight": 500 },
+        { "token": "body", "size": "16px", "lineHeight": "26px", "weight": 500 },
+        { "token": "body-sm", "size": "14px", "lineHeight": "22px", "weight": 500 },
+        { "token": "cta", "size": "16px", "lineHeight": "20px", "weight": 700 }
+      ]
+    },
+    "spacing": {
+      "scale": [4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128],
+      "unit": "px"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px", 
+      "lg": "12px",
+      "xl": "16px",
+      "2xl": "24px",
+      "full": "9999px"
+    },
+    "shadows": [
+      { "token": "sm", "value": "0 1px 2px rgba(0, 0, 0, 0.25)" },
+      { "token": "md", "value": "0 6px 20px rgba(124, 58, 237, 0.25)" },
+      { "token": "xl", "value": "0 30px 80px rgba(168, 85, 247, 0.25)" }
+    ],
+    "effects": {
+      "blur": {
+        "sm": "8px",
+        "md": "16px", 
+        "lg": "24px"
+      },
+      "glass": {
+        "card": "rgba(255, 255, 255, 0.05) with border rgba(255, 255, 255, 0.1)",
+        "chip": "rgba(255, 255, 255, 0.06) with border rgba(255, 255, 255, 0.1)"
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "defaultStroke": 2
+    }
+  },
+  "runtime": {
+    "next": "15",
+    "react": "18",
+    "typescript": "5.4.5"
+  },
+  "ui_libs": [
+    {
+      "name": "@radix-ui/react-accordion",
+      "version": "^1.1.2",
+      "usedComponents": ["Accordion"],
+      "usagePoints": ["src/features/site/components/FAQSection.tsx:15"]
+    },
+    {
+      "name": "@radix-ui/react-dialog", 
+      "version": "^1.0.5",
+      "usedComponents": ["Dialog"],
+      "usagePoints": ["src/components/ui/Modal.tsx:8"]
+    },
+    {
+      "name": "@radix-ui/react-slot",
+      "version": "^1.0.2", 
+      "usedComponents": ["Slot"],
+      "usagePoints": ["src/components/ui/Button.tsx:2"]
+    },
+    {
+      "name": "framer-motion",
+      "version": "^11.0.0",
+      "usedComponents": ["motion", "AnimatePresence", "Variants"],
+      "usagePoints": ["src/features/site/components/Hero.tsx:6", "src/lib/motion.ts:3"]
+    },
+    {
+      "name": "lucide-react", 
+      "version": "^0.400.0",
+      "usedComponents": ["ArrowRight", "Play", "Sparkles", "Zap", "Shield", "MessageCircle", "Lock"],
+      "usagePoints": ["src/features/site/components/Hero.tsx:5", "src/features/auth/components/LoginForm.tsx:10"]
+    },
+    {
+      "name": "class-variance-authority",
+      "version": "^0.7.1",
+      "usedComponents": ["cva"],
+      "usagePoints": ["src/components/ui/variants.ts:2"]
+    },
+    {
+      "name": "clsx",
+      "version": "^2.1.1", 
+      "usedComponents": ["clsx"],
+      "usagePoints": ["src/components/ui/Button.tsx:3"]
+    }
+  ],
+  "tailwind": {
+    "config": {
+      "themeExtend": ["colors", "fontFamily", "spacing", "borderRadius", "boxShadow", "backdropBlur", "transitionDuration", "transitionTimingFunction", "zIndex", "backgroundImage", "container", "keyframes", "animation"],
+      "plugins": [],
+      "darkMode": "class"
+    },
+    "cssVars": [
+      { "name": "--brand-primary-base", "value": "#7C3AED", "source": "src/styles/tokens.css:6" },
+      { "name": "--brand-primary-accent", "value": "#A855F7", "source": "src/styles/tokens.css:7" },
+      { "name": "--brand-primary-ice", "value": "#22D3EE", "source": "src/styles/tokens.css:8" },
+      { "name": "--neutral-bg", "value": "#0B0B12", "source": "src/styles/tokens.css:11" },
+      { "name": "--neutral-surface", "value": "#121224", "source": "src/styles/tokens.css:12" },
+      { "name": "--neutral-text", "value": "#FFFFFF", "source": "src/styles/tokens.css:13" },
+      { "name": "--neutral-muted", "value": "#B5B6C3", "source": "src/styles/tokens.css:14" },
+      { "name": "--neutral-border", "value": "#2A2B40", "source": "src/styles/tokens.css:15" },
+      { "name": "--gradient-brand-glow", "value": "linear-gradient(135deg, #7C3AED 0%, #A855F7 50%, #22D3EE 100%)", "source": "src/styles/tokens.css:24" },
+      { "name": "--font-display", "value": "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif", "source": "src/styles/tokens.css:29" },
+      { "name": "--font-mono", "value": "JetBrains Mono, ui-monospace, 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', monospace", "source": "src/styles/tokens.css:30" },
+      { "name": "--duration-ui", "value": "180ms", "source": "src/styles/tokens.css:114" },
+      { "name": "--easing-brand", "value": "cubic-bezier(0.2, 0.8, 0.2, 1)", "source": "src/styles/tokens.css:118" }
+    ]
+  }
+}

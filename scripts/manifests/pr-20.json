@@ -1,0 +1,221 @@
+{
+  "prNumber": 20,
+  "title": "Landing Page + Auth System + Design System Implementation",
+  "requiredFiles": [
+    "src/app/page.tsx",
+    "src/app/(auth)/login/page.tsx",
+    "src/app/(auth)/signup/page.tsx",
+    "src/app/layout.tsx",
+    "src/components/ui/Button.tsx",
+    "src/components/ui/Card.tsx",
+    "src/components/ui/Input.tsx",
+    "src/components/ui/Label.tsx",
+    "src/components/ui/Badge.tsx",
+    "src/components/site/HeaderSite.tsx",
+    "src/components/site/FooterSite.tsx",
+    "src/features/site/components/Hero.tsx",
+    "src/features/site/components/ModulesGrid.tsx",
+    "src/features/site/components/DifferentialsGrid.tsx",
+    "src/features/site/components/HowItWorks.tsx",
+    "src/features/site/components/ResultsShowcase.tsx",
+    "src/features/site/components/NumbersThatMatter.tsx",
+    "src/features/site/components/Testimonials.tsx",
+    "src/features/site/components/PricingSection.tsx",
+    "src/features/site/components/SecuritySection.tsx",
+    "src/features/site/components/FAQSection.tsx",
+    "src/features/site/components/FinalCTA.tsx",
+    "src/features/auth/components/LoginForm.tsx",
+    "src/styles/tokens.css",
+    "src/styles/globals.css",
+    "src/lib/motion.ts",
+    "src/lib/seo/metadata.ts",
+    "src/lib/analytics.ts",
+    "src/lib/daily-content.ts"
+  ],
+  "requiredRoutes": [
+    "/",
+    "/login",
+    "/signup"
+  ],
+  "requiredComponents": [
+    "Button",
+    "Card", 
+    "Input",
+    "Label",
+    "Badge",
+    "Hero",
+    "HeaderSite",
+    "FooterSite",
+    "LoginForm",
+    "PricingSection",
+    "FAQSection"
+  ],
+  "requiredEvents": [
+    "hero_cta_click",
+    "hero_view",
+    "module_view",
+    "module_click",
+    "pricing_view",
+    "plan_select",
+    "cta_click",
+    "faq_open",
+    "faq_close",
+    "login_attempt",
+    "login_success",
+    "signup_attempt",
+    "signup_success"
+  ],
+  "scope": "landing",
+  "deployRequired": true,
+  "sections": [
+    {
+      "id": "hero",
+      "dataAttribute": "data-hero",
+      "requiredElements": ["CTA button", "Hero title", "Feature badges"],
+      "analytics": ["hero_cta_click", "hero_view"]
+    },
+    {
+      "id": "modulos",
+      "dataAttribute": "data-section=\"modulos\"",
+      "requiredElements": ["Module cards", "Module descriptions"],
+      "analytics": ["module_view", "module_click"]
+    },
+    {
+      "id": "pricing",
+      "dataAttribute": "data-pricing",
+      "requiredElements": ["Pricing cards", "Plan selection", "CTA buttons"],
+      "analytics": ["pricing_view", "plan_select", "cta_click"]
+    },
+    {
+      "id": "faq",
+      "dataAttribute": "data-section=\"faq\"",
+      "requiredElements": ["FAQ accordion", "Question/Answer pairs"],
+      "analytics": ["faq_view", "faq_open", "faq_close"]
+    }
+  ],
+  "designSystemRequirements": {
+    "tokens": {
+      "required": [
+        "--brand-primary-base",
+        "--brand-primary-accent", 
+        "--brand-primary-ice",
+        "--neutral-bg",
+        "--neutral-surface",
+        "--neutral-text",
+        "--neutral-muted",
+        "--neutral-border",
+        "--gradient-brand-glow",
+        "--gradient-hero-orbit"
+      ],
+      "forbidden": ["hardcoded hex colors in components"]
+    },
+    "components": {
+      "Button": {
+        "variants": ["primary", "secondary", "ghost", "danger"],
+        "states": ["default", "hover", "active", "disabled", "loading"],
+        "requiredProps": ["variant", "size", "asChild"]
+      },
+      "Card": {
+        "variants": ["default", "glass", "elevated"],
+        "states": ["default", "hover"],
+        "requiredProps": ["className", "children"]
+      },
+      "Input": {
+        "variants": ["default"],
+        "states": ["default", "focus", "disabled", "error"],
+        "requiredProps": ["type", "placeholder", "disabled"]
+      }
+    },
+    "motion": {
+      "required": ["framer-motion variants", "prefers-reduced-motion support"],
+      "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "presets": ["fadeInUp", "staggerContainer", "scaleIn"]
+    },
+    "accessibility": {
+      "minScore": 95,
+      "required": [
+        "ARIA labels on interactive elements",
+        "Semantic landmarks (header, main, footer)",
+        "Focus management",
+        "Color contrast compliance"
+      ]
+    },
+    "seo": {
+      "minScore": 100,
+      "required": [
+        "Open Graph meta tags",
+        "Twitter Card meta tags",
+        "Structured data (Organization, SoftwareApplication, FAQPage)",
+        "Sitemap",
+        "Robots.txt"
+      ]
+    }
+  },
+  "testRequirements": {
+    "playwright": {
+      "routes": ["/", "/login", "/signup"],
+      "checks": [
+        "Hero section renders",
+        "Navigation works",
+        "Forms validate",
+        "CTAs are clickable",
+        "No accessibility violations"
+      ]
+    },
+    "storybook": {
+      "requiredStories": [
+        "Button.stories.tsx",
+        "Card.stories.tsx", 
+        "Input.stories.tsx",
+        "LoginForm.stories.tsx"
+      ]
+    },
+    "lighthouse": {
+      "thresholds": {
+        "performance": 90,
+        "accessibility": 95,
+        "bestPractices": 95,
+        "seo": 100
+      }
+    }
+  },
+  "performanceRequirements": {
+    "bundleSize": {
+      "maxInitialJS": "180KB gzipped",
+      "maxFramerMotion": "100KB"
+    },
+    "images": {
+      "requireNextImage": true,
+      "optimized": true
+    },
+    "codesplitting": {
+      "heavyLibraries": ["framer-motion", "lottie-react"],
+      "dynamicImports": true
+    }
+  },
+  "qualityGates": {
+    "typescript": {
+      "strict": true,
+      "noErrors": true
+    },
+    "eslint": {
+      "maxWarnings": 0,
+      "noErrors": true
+    },
+    "deadCode": {
+      "noUnusedImports": true,
+      "noUnusedDependencies": true
+    },
+    "designSystem": {
+      "noHardcodedColors": true,
+      "useTokensOnly": true,
+      "cvaVariants": true
+    }
+  },
+  "deployRules": {
+    "previewRequired": true,
+    "chromaticRequired": true,
+    "lighthouseRequired": true,
+    "allChecksPass": true
+  }
+}

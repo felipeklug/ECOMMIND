@@ -1,0 +1,59 @@
+{
+  "prNumber": 20,
+  "title": "Landing Page + Auth System + Design System Implementation",
+  "overallScore": 97,
+  "passed": false,
+  "checks": [
+    {
+      "name": "Design Tokens",
+      "passed": true,
+      "score": 100,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "Components",
+      "passed": true,
+      "score": 100,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "Motion & Animation",
+      "passed": true,
+      "score": 95,
+      "errors": [],
+      "warnings": [
+        "Hero should respect prefers-reduced-motion"
+      ]
+    },
+    {
+      "name": "Accessibility",
+      "passed": false,
+      "score": 85,
+      "errors": [],
+      "warnings": [
+        "Layout should use semantic HTML elements",
+        "Button component should include ARIA attributes"
+      ]
+    },
+    {
+      "name": "SEO",
+      "passed": true,
+      "score": 100,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "Code Quality",
+      "passed": true,
+      "score": 100,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "deployDecision": "BLOCKED",
+  "recommendations": [
+    "Improve ARIA labels and semantic markup"
+  ]
+}

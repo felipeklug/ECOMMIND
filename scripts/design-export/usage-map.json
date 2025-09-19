@@ -1,0 +1,126 @@
+{
+  "pages": [
+    {
+      "route": "/",
+      "sections": [
+        {
+          "id": "hero",
+          "file": "src/features/site/components/Hero.tsx",
+          "dataAttr": "data-hero",
+          "components": ["Button", "Badge", "motion.div"],
+          "tokens": ["--gradient-hero-orbit", "--gradient-brand-glow", "--text-display-2xl"],
+          "analytics": ["hero_cta_click", "hero_view"]
+        },
+        {
+          "id": "modulos",
+          "file": "src/features/site/components/ModulesGrid.tsx", 
+          "dataAttr": "data-section=\"modulos\"",
+          "components": ["Card", "Button"],
+          "tokens": ["--glass-card-bg", "--shadow-md"],
+          "analytics": ["module_view", "module_click"]
+        },
+        {
+          "id": "differentials",
+          "file": "src/features/site/components/DifferentialsGrid.tsx",
+          "dataAttr": "data-section=\"differentials\"",
+          "components": ["Card", "Badge"],
+          "tokens": ["--glass-card-bg", "--gradient-brand-glow"],
+          "analytics": ["differential_view"]
+        },
+        {
+          "id": "como-funciona",
+          "file": "src/features/site/components/HowItWorks.tsx",
+          "dataAttr": "data-section=\"como-funciona\"",
+          "components": ["Card", "Button"],
+          "tokens": ["--glass-card-bg", "--text-h2"],
+          "analytics": ["how_it_works_view", "step_click"]
+        },
+        {
+          "id": "results",
+          "file": "src/features/site/components/ResultsShowcase.tsx",
+          "dataAttr": "data-section=\"results\"",
+          "components": ["Card"],
+          "tokens": ["--glass-card-bg", "--success", "--info"],
+          "analytics": ["results_view"]
+        },
+        {
+          "id": "numbers",
+          "file": "src/features/site/components/NumbersThatMatter.tsx",
+          "dataAttr": "data-section=\"numbers\"",
+          "components": ["Card"],
+          "tokens": ["--text-display-xl", "--gradient-brand-glow"],
+          "analytics": ["numbers_view"]
+        },
+        {
+          "id": "testimonials",
+          "file": "src/features/site/components/Testimonials.tsx",
+          "dataAttr": "data-section=\"testimonials\"",
+          "components": ["Card"],
+          "tokens": ["--glass-card-bg", "--text-body-lg"],
+          "analytics": ["testimonial_view"]
+        },
+        {
+          "id": "precos",
+          "file": "src/features/site/components/PricingSection.tsx",
+          "dataAttr": "data-pricing",
+          "components": ["Card", "Button", "Badge"],
+          "tokens": ["--glass-card-bg", "--gradient-brand-glow", "--shadow-xl"],
+          "analytics": ["pricing_view", "plan_select", "cta_click"]
+        },
+        {
+          "id": "security",
+          "file": "src/features/site/components/SecuritySection.tsx",
+          "dataAttr": "data-section=\"security\"",
+          "components": ["Card", "Badge"],
+          "tokens": ["--glass-card-bg", "--success"],
+          "analytics": ["security_view"]
+        },
+        {
+          "id": "faq",
+          "file": "src/features/site/components/FAQSection.tsx",
+          "dataAttr": "data-section=\"faq\"",
+          "components": ["Accordion", "Card"],
+          "tokens": ["--glass-card-bg", "--glass-card-border"],
+          "analytics": ["faq_view", "faq_open", "faq_close"]
+        },
+        {
+          "id": "final-cta",
+          "file": "src/features/site/components/FinalCTA.tsx",
+          "dataAttr": "data-section=\"final-cta\"",
+          "components": ["Button", "Card"],
+          "tokens": ["--gradient-brand-glow", "--shadow-xl"],
+          "analytics": ["final_cta_view", "final_cta_click"]
+        }
+      ],
+      "anchors": ["#modulos", "#como-funciona", "#precos", "#faq"]
+    },
+    {
+      "route": "/login",
+      "sections": [
+        {
+          "id": "login-form",
+          "file": "src/app/(auth)/login/page.tsx",
+          "dataAttr": "data-auth=\"login\"",
+          "components": ["LoginForm", "Button", "Input", "Label"],
+          "tokens": ["--glass-card-bg", "--gradient-brand-glow", "--blur-md"],
+          "analytics": ["login_view", "login_attempt", "login_success", "login_error"]
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "route": "/signup",
+      "sections": [
+        {
+          "id": "signup-form",
+          "file": "src/app/(auth)/signup/page.tsx",
+          "dataAttr": "data-auth=\"signup\"",
+          "components": ["SignupForm", "Button", "Input", "Label"],
+          "tokens": ["--glass-card-bg", "--gradient-brand-glow"],
+          "analytics": ["signup_view", "signup_attempt", "signup_success"]
+        }
+      ],
+      "anchors": []
+    }
+  ]
+}

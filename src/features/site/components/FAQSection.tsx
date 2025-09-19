@@ -1,154 +1,150 @@
-/**
- * FAQ Section - Perguntas Frequentes
- */
+'use client'
 
-'use client';
+import { motion } from 'framer-motion'
+import { Plus, Minus, HelpCircle } from 'lucide-react'
+import { useState } from 'react'
 
-import { motion } from 'framer-motion';
-import { useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
-import { faqItems, type FAQItem } from '@/features/site/data/faq';
-
-interface FAQSectionProps {
-  faqItems?: FAQItem[];
-}
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1
-    }
+const faqs = [
+  {
+    question: "Como funciona a integração com o Bling?",
+    answer: "A integração é automática e segura. Conectamos via API oficial do Bling para sincronizar produtos, pedidos e estoque em tempo real. Todo o processo é guiado e nossa equipe oferece suporte completo."
+  },
+  {
+    question: "Quanto tempo leva para configurar?",
+    answer: "A configuração básica leva cerca de 15 minutos. Nossa equipe oferece suporte completo durante todo o processo, incluindo onboarding personalizado e treinamento da sua equipe."
+  },
+  {
+    question: "A IA realmente aprende com meu negócio?",
+    answer: "Sim! Nossa IA analisa seu histórico de atendimento e aprende seus padrões de resposta para automatizar com precisão. Em poucas semanas, ela estará respondendo como se fosse você."
+  },
+  {
+    question: "Posso cancelar a qualquer momento?",
+    answer: "Sim, você pode cancelar a qualquer momento sem multas ou taxas adicionais. Acreditamos na transparência total e não fazemos contratos de fidelidade."
+  },
+  {
+    question: "Há limite de mensagens no WhatsApp?",
+    answer: "Não há limite de mensagens. Você paga apenas pelo plano escolhido, independente do volume de conversas. Quanto mais você usar, melhor será o ROI."
+  },
+  {
+    question: "Como funciona o suporte técnico?",
+    answer: "Oferecemos suporte via WhatsApp, email e chat ao vivo. Planos Professional e Scale incluem suporte prioritário com SLA de resposta garantido."
+  },
+  {
+    question: "Meus dados ficam seguros?",
+    answer: "Absolutamente! Utilizamos criptografia AES-256, somos 100% LGPD compliant e temos certificações ISO 27001. Seus dados são tratados com segurança militar."
+  },
+  {
+    question: "Posso testar antes de pagar?",
+    answer: "Sim! Oferecemos 14 dias grátis em todos os planos, sem cartão de crédito. Você pode testar todas as funcionalidades sem compromisso."
   }
-};
+]
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: "easeOut"
-    }
+export function FAQSection() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
+
+  const toggleFAQ = (index: number) => {
+    setOpenIndex(openIndex === index ? null : index)
   }
-};
-
-export function FAQSection({ faqItems: faqItemsProp = faqItems }: FAQSectionProps) {
-  const [openItems, setOpenItems] = useState<Set<string>>(new Set());
-
-  const toggleItem = (id: string) => {
-    const newOpenItems = new Set(openItems);
-    if (newOpenItems.has(id)) {
-      newOpenItems.delete(id);
-    } else {
-      newOpenItems.add(id);
-    }
-    setOpenItems(newOpenItems);
-  };
-
-  const isOpen = (id: string) => openItems.has(id);
 
   return (
-    <section className="py-20 bg-muted/50">
-      <div className="container mx-auto px-4">
+    <section className="py-16 relative overflow-hidden bg-gradient-to-b from-black to-slate-950">
+      {/* Background */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(168,85,247,0.1),transparent_70%)]" />
+
+      <div className="container relative z-10 px-6">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Perguntas Frequentes
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-500/10 border border-purple-500/20 rounded-full mb-6">
+            <HelpCircle className="w-4 h-4 text-purple-400" />
+            <span className="text-sm text-purple-400 font-medium">Dúvidas Frequentes</span>
+          </div>
+
+          <h2 className="text-4xl md:text-6xl font-black text-white mb-4 leading-tight">
+            Perguntas{" "}
+            <span className="bg-gradient-to-r from-purple-400 to-fuchsia-400 bg-clip-text text-transparent">
+              Frequentes
+            </span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Tire suas dúvidas sobre o ECOMMIND. Não encontrou sua pergunta? Entre em contato conosco.
+          <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+            Tudo que você precisa saber sobre o ECOMMIND
           </p>
         </motion.div>
 
-        {/* FAQ Items */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="max-w-3xl mx-auto"
-        >
-          {faqItemsProp.map((item, index) => (
+        {/* FAQ List */}
+        <div className="max-w-4xl mx-auto">
+          {faqs.map((faq, index) => (
             <motion.div
-              key={item.id}
-              variants={itemVariants}
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              viewport={{ once: true }}
               className="mb-4"
             >
-              <div className="bg-card border rounded-2xl overflow-hidden">
-                {/* Question Button */}
+              <div className="bg-black/40 backdrop-blur-2xl border border-white/10 rounded-2xl overflow-hidden hover:bg-black/60 transition-all duration-300">
+                {/* Question */}
                 <button
-                  onClick={() => toggleItem(item.id)}
-                  className="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-muted/50 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-inset"
-                  aria-expanded={isOpen(item.id)}
-                  aria-controls={`faq-answer-${item.id}`}
+                  onClick={() => toggleFAQ(index)}
+                  className="w-full p-6 text-left flex items-center justify-between hover:bg-white/5 transition-colors duration-300"
                 >
-                  <span className="font-semibold text-foreground pr-4">
-                    {item.question}
-                  </span>
+                  <h3 className="text-xl font-bold text-white hover:text-purple-300 transition-colors duration-300 pr-4">
+                    {faq.question}
+                  </h3>
                   <div className="flex-shrink-0">
-                    {isOpen(item.id) ? (
-                      <ChevronUp className="w-5 h-5 text-muted-foreground" />
+                    {openIndex === index ? (
+                      <Minus className="w-6 h-6 text-purple-400" />
                     ) : (
-                      <ChevronDown className="w-5 h-5 text-muted-foreground" />
+                      <Plus className="w-6 h-6 text-gray-400 hover:text-purple-400 transition-colors" />
                     )}
                   </div>
                 </button>
 
                 {/* Answer */}
-                <motion.div
-                  id={`faq-answer-${item.id}`}
-                  initial={false}
-                  animate={{
-                    height: isOpen(item.id) ? 'auto' : 0,
-                    opacity: isOpen(item.id) ? 1 : 0
-                  }}
-                  transition={{
-                    duration: 0.3,
-                    ease: 'easeInOut'
-                  }}
-                  className="overflow-hidden"
-                >
-                  <div className="px-6 pb-4">
-                    <div className="border-t pt-4">
-                      <p className="text-muted-foreground leading-relaxed">
-                        {item.answer}
+                {openIndex === index && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="px-6 pb-6 border-t border-white/10">
+                      <p className="text-gray-400 leading-relaxed pt-4">
+                        {faq.answer}
                       </p>
                     </div>
-                  </div>
-                </motion.div>
+                  </motion.div>
+                )}
               </div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Contact CTA */}
+        {/* CTA */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-center mt-12"
+          className="text-center mt-20"
         >
-          <div className="bg-card border rounded-2xl p-8 max-w-2xl mx-auto">
-            <h3 className="font-semibold text-lg mb-2">
+          <div className="bg-black/40 backdrop-blur-2xl border border-white/10 rounded-3xl p-8 max-w-2xl mx-auto">
+            <h3 className="text-2xl font-black text-white mb-4">
               Ainda tem dúvidas?
             </h3>
-            <p className="text-muted-foreground mb-6">
+            <p className="text-gray-400 mb-6 leading-relaxed">
               Nossa equipe está pronta para ajudar você a escolher o melhor plano e configurar sua conta.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="mailto:suporte@ecommind.com.br"
-                className="inline-flex items-center justify-center px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
+                href="mailto:contato@ecommind.com.br"
+                className="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white font-semibold rounded-xl hover:shadow-purple-500/25 transition-all duration-300"
               >
                 Enviar Email
               </a>
@@ -156,27 +152,14 @@ export function FAQSection({ faqItems: faqItemsProp = faqItems }: FAQSectionProp
                 href="https://wa.me/5511999999999"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-6 py-2 border border-border rounded-lg hover:bg-muted/50 transition-colors"
+                className="inline-flex items-center justify-center px-6 py-3 bg-white/10 border border-white/20 text-white font-semibold rounded-xl hover:bg-white/20 transition-all duration-300"
               >
                 WhatsApp
               </a>
             </div>
           </div>
         </motion.div>
-
-        {/* Categories Filter (Optional Enhancement) */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-center mt-8"
-        >
-          <p className="text-sm text-muted-foreground">
-            Categorias: Preços • Módulos • Integrações • Segurança • Suporte
-          </p>
-        </motion.div>
       </div>
     </section>
-  );
+  )
 }

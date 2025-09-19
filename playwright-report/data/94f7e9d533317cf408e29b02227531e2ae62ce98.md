@@ -1,0 +1,155 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - complementary [ref=e3]:
+    - button [ref=e5] [cursor=pointer]:
+      - img [ref=e6] [cursor=pointer]
+    - button "Habilitar auto-colapso" [ref=e9] [cursor=pointer]:
+      - img [ref=e10] [cursor=pointer]
+    - generic [ref=e12]:
+      - generic [ref=e14]: E
+      - generic [ref=e15]:
+        - heading "ECOMMIND" [level=1] [ref=e16]
+        - paragraph [ref=e17]: Business Intelligence
+    - generic [ref=e21]:
+      - link "Dashboard" [ref=e23] [cursor=pointer]:
+        - /url: /app
+        - img [ref=e25] [cursor=pointer]
+        - generic [ref=e30] [cursor=pointer]: Dashboard
+      - link "Analytics" [ref=e32] [cursor=pointer]:
+        - /url: /app/analytics
+        - img [ref=e34] [cursor=pointer]
+        - generic [ref=e36] [cursor=pointer]: Analytics
+      - link "Vendas" [ref=e38] [cursor=pointer]:
+        - /url: /app/sales
+        - img [ref=e40] [cursor=pointer]
+        - generic [ref=e43] [cursor=pointer]: Vendas
+      - generic [ref=e44]:
+        - button "Calculadoras" [ref=e45] [cursor=pointer]:
+          - img [ref=e47] [cursor=pointer]
+          - generic [ref=e49] [cursor=pointer]: Calculadoras
+          - img [ref=e51] [cursor=pointer]
+        - generic [ref=e53]:
+          - link "Mercado Livre" [ref=e55] [cursor=pointer]:
+            - /url: /app/sales/calculators/mercado-livre
+            - generic [ref=e56] [cursor=pointer]: Mercado Livre
+          - link "Shopee" [ref=e58] [cursor=pointer]:
+            - /url: /app/sales/calculators/shopee
+            - generic [ref=e59] [cursor=pointer]: Shopee
+          - link "Amazon FBA Classic" [ref=e61] [cursor=pointer]:
+            - /url: /app/sales/calculators/amazon-fba-classic
+            - generic [ref=e62] [cursor=pointer]: Amazon FBA Classic
+          - link "Amazon FBA Onsite" [ref=e64] [cursor=pointer]:
+            - /url: /app/sales/calculators/amazon-fba-onsite
+            - generic [ref=e65] [cursor=pointer]: Amazon FBA Onsite
+          - link "Shein" [ref=e67] [cursor=pointer]:
+            - /url: /app/sales/calculators/shein
+            - generic [ref=e68] [cursor=pointer]: Shein
+      - link "Pedidos 12" [ref=e70] [cursor=pointer]:
+        - /url: /app/sales/orders
+        - img [ref=e72] [cursor=pointer]
+        - generic [ref=e76] [cursor=pointer]: Pedidos
+        - generic [ref=e77] [cursor=pointer]: "12"
+      - link "Produtos" [ref=e79] [cursor=pointer]:
+        - /url: /app/sales/products
+        - img [ref=e81] [cursor=pointer]
+        - generic [ref=e85] [cursor=pointer]: Produtos
+      - link "Marketing" [ref=e87] [cursor=pointer]:
+        - /url: /app/marketing
+        - generic [ref=e88] [cursor=pointer]: Marketing
+      - link "Financeiro" [ref=e90] [cursor=pointer]:
+        - /url: /app/financial
+        - img [ref=e92] [cursor=pointer]
+        - generic [ref=e94] [cursor=pointer]: Financeiro
+      - link "Estoque LOW" [ref=e96] [cursor=pointer]:
+        - /url: /app/operations/inventory
+        - img [ref=e98] [cursor=pointer]
+        - generic [ref=e102] [cursor=pointer]: Estoque
+        - generic [ref=e103] [cursor=pointer]: LOW
+      - link "Atendimento 8" [ref=e105] [cursor=pointer]:
+        - /url: /app/customer-service/tickets
+        - img [ref=e107] [cursor=pointer]
+        - generic [ref=e109] [cursor=pointer]: Atendimento
+        - generic [ref=e110] [cursor=pointer]: "8"
+      - button "Integrações" [ref=e112] [cursor=pointer]:
+        - img [ref=e114] [cursor=pointer]
+        - generic [ref=e117] [cursor=pointer]: Integrações
+        - img [ref=e119] [cursor=pointer]
+      - link "Relatórios" [ref=e122] [cursor=pointer]:
+        - /url: /app/reports
+        - img [ref=e124] [cursor=pointer]
+        - generic [ref=e127] [cursor=pointer]: Relatórios
+      - link "Configurações" [ref=e129] [cursor=pointer]:
+        - /url: /app/settings
+        - generic [ref=e130] [cursor=pointer]: Configurações
+    - generic [ref=e132] [cursor=pointer]:
+      - img [ref=e134] [cursor=pointer]
+      - generic [ref=e137] [cursor=pointer]:
+        - paragraph [ref=e138] [cursor=pointer]: João Silva
+        - paragraph [ref=e139] [cursor=pointer]: Admin
+  - generic [ref=e141]:
+    - banner [ref=e142]:
+      - generic [ref=e143]:
+        - generic [ref=e144]:
+          - button [ref=e145] [cursor=pointer]:
+            - img [ref=e146] [cursor=pointer]
+          - heading "Dashboard" [level=1] [ref=e150]
+        - generic [ref=e151]:
+          - button [ref=e152] [cursor=pointer]:
+            - img [ref=e153] [cursor=pointer]
+          - generic [ref=e156]:
+            - button [ref=e157] [cursor=pointer]:
+              - img [ref=e158] [cursor=pointer]
+            - generic [ref=e161]: "3"
+          - button [ref=e162] [cursor=pointer]:
+            - img [ref=e163] [cursor=pointer]
+          - generic [ref=e168]: JS
+    - main [ref=e169]:
+      - generic [ref=e170]:
+        - generic [ref=e171]:
+          - heading "Dashboard" [level=1] [ref=e172]
+          - paragraph [ref=e173]: Visão geral do seu negócio e principais métricas
+        - generic [ref=e174]:
+          - generic [ref=e175]:
+            - heading "Vendas Hoje" [level=3] [ref=e177]
+            - generic [ref=e178]: R$ 12.450
+            - paragraph [ref=e179]: +15% em relação a ontem
+          - generic [ref=e180]:
+            - heading "Pedidos" [level=3] [ref=e182]
+            - generic [ref=e183]: "89"
+            - paragraph [ref=e184]: +7% em relação a ontem
+          - generic [ref=e185]:
+            - heading "Ticket Médio" [level=3] [ref=e187]
+            - generic [ref=e188]: R$ 140
+            - paragraph [ref=e189]: +2% em relação a ontem
+          - generic [ref=e190]:
+            - heading "Margem" [level=3] [ref=e192]
+            - generic [ref=e193]: 28%
+            - paragraph [ref=e194]: +1% em relação a ontem
+        - generic [ref=e195]:
+          - generic [ref=e196]:
+            - heading "Vendas por Canal" [level=3] [ref=e197]
+            - generic [ref=e198]:
+              - generic [ref=e199]:
+                - generic [ref=e200]: Mercado Livre
+                - generic [ref=e201]: R$ 7.200
+              - generic [ref=e202]:
+                - generic [ref=e203]: Shopee
+                - generic [ref=e204]: R$ 3.100
+              - generic [ref=e205]:
+                - generic [ref=e206]: Site Próprio
+                - generic [ref=e207]: R$ 2.150
+          - generic [ref=e208]:
+            - heading "Alertas Recentes" [level=3] [ref=e209]
+            - generic [ref=e210]:
+              - generic [ref=e213]:
+                - paragraph [ref=e214]: Estoque baixo
+                - paragraph [ref=e215]: Produto X com apenas 3 unidades
+              - generic [ref=e218]:
+                - paragraph [ref=e219]: Margem baixa
+                - paragraph [ref=e220]: Produto Y com margem de 12%
+              - generic [ref=e223]:
+                - paragraph [ref=e224]: Nova oportunidade
+                - paragraph [ref=e225]: Produto Z em alta no mercado
+```

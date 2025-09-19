@@ -1,0 +1,220 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e4]:
+      - link "ECOMMIND" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - img [ref=e7] [cursor=pointer]
+        - generic [ref=e9] [cursor=pointer]: ECOMMIND
+      - navigation [ref=e10]:
+        - link "Módulos" [ref=e11] [cursor=pointer]:
+          - /url: "#modulos"
+          - text: Módulos
+        - link "Como Funciona" [ref=e12] [cursor=pointer]:
+          - /url: "#como-funciona"
+          - text: Como Funciona
+        - link "Preços" [ref=e13] [cursor=pointer]:
+          - /url: "#precos"
+          - text: Preços
+        - link "FAQ" [ref=e14] [cursor=pointer]:
+          - /url: "#faq"
+          - text: FAQ
+      - generic [ref=e15]:
+        - link "Entrar" [ref=e16] [cursor=pointer]:
+          - /url: /login
+          - button "Entrar" [ref=e17] [cursor=pointer]
+        - link "Teste Grátis" [ref=e18] [cursor=pointer]:
+          - /url: /signup
+          - button "Teste Grátis" [ref=e19] [cursor=pointer]
+  - main [ref=e20]:
+    - generic [ref=e26]:
+      - generic [ref=e28]:
+        - generic [ref=e29]:
+          - link "Voltar" [ref=e30] [cursor=pointer]:
+            - /url: /
+            - img [ref=e31] [cursor=pointer]
+            - generic [ref=e33] [cursor=pointer]: Voltar
+          - generic [ref=e34]:
+            - generic [ref=e36]: E
+            - generic [ref=e37]: ECOMMIND
+        - generic [ref=e38]:
+          - generic [ref=e39]: 1 de 5
+          - progressbar [ref=e41]
+      - main [ref=e43]:
+        - generic [ref=e44]:
+          - generic [ref=e45]:
+            - heading "Perfil da Empresa" [level=1] [ref=e46]
+            - paragraph [ref=e47]: Informações básicas sobre seu negócio
+          - generic [ref=e51]:
+            - generic [ref=e53]:
+              - generic [ref=e54]:
+                - img [ref=e56]
+                - generic [ref=e60]:
+                  - heading "Informações da Empresa" [level=3] [ref=e61]
+                  - paragraph [ref=e62]: Dados básicos sobre seu negócio
+              - generic [ref=e63]:
+                - generic [ref=e64]:
+                  - generic [ref=e65]: Nome da Empresa *
+                  - textbox "Nome da Empresa *" [ref=e66]
+                - generic [ref=e67]:
+                  - generic [ref=e68]: Segmento *
+                  - option "Selecione um segmento" [ref=e69]
+                  - option "Moda e Acessórios" [ref=e70]
+                  - option "Eletrônicos" [ref=e71]
+                  - option "Casa e Decoração" [ref=e72]
+                  - option "Beleza e Cuidados" [ref=e73]
+                  - option "Esportes e Lazer" [ref=e74]
+                  - option "Livros e Mídia" [ref=e75]
+                  - option "Alimentação" [ref=e76]
+                  - option "Automotivo" [ref=e77]
+                  - option "Saúde e Bem-estar" [ref=e78]
+                  - option "Outros" [ref=e79]
+                  - combobox [ref=e80]
+                - generic [ref=e81]:
+                  - generic [ref=e82]: Porte da Empresa *
+                  - option "Microempresa (até R$ 360k/ano)" [ref=e83]
+                  - option "Pequena (R$ 360k - R$ 4.8M/ano)" [ref=e84]
+                  - option "Média (R$ 4.8M - R$ 300M/ano)" [ref=e85]
+                  - option "Grande (acima de R$ 300M/ano)" [ref=e86]
+                  - combobox [ref=e87]
+                - generic [ref=e88]:
+                  - generic [ref=e89]: Telefone *
+                  - textbox "Telefone *" [ref=e90]
+                - generic [ref=e91]:
+                  - generic [ref=e92]: CNPJ
+                  - textbox "CNPJ" [ref=e93]
+            - generic [ref=e95]:
+              - generic [ref=e96]:
+                - img [ref=e98]
+                - generic [ref=e101]:
+                  - heading "Presença Online" [level=3] [ref=e102]
+                  - paragraph [ref=e103]: Site e redes sociais
+              - generic [ref=e104]:
+                - generic [ref=e105]: Website
+                - textbox "Website" [ref=e106]
+            - generic [ref=e108]:
+              - generic [ref=e109]:
+                - img [ref=e111]
+                - generic [ref=e114]:
+                  - heading "Endereço" [level=3] [ref=e115]
+                  - paragraph [ref=e116]: Localização da empresa
+              - generic [ref=e117]:
+                - generic [ref=e118]:
+                  - generic [ref=e119]: Endereço
+                  - textbox "Endereço" [ref=e120]
+                - generic [ref=e121]:
+                  - generic [ref=e122]: Cidade *
+                  - textbox "Cidade *" [ref=e123]
+                - generic [ref=e124]:
+                  - generic [ref=e125]: Estado *
+                  - textbox "Estado *" [ref=e126]
+                - generic [ref=e127]:
+                  - generic [ref=e128]: CEP
+                  - textbox "CEP" [ref=e129]
+          - generic [ref=e130]:
+            - button "Anterior" [disabled]:
+              - img
+              - text: Anterior
+            - button "Próximo" [disabled]:
+              - img
+              - text: Próximo
+  - contentinfo [ref=e137]:
+    - generic [ref=e138]:
+      - generic [ref=e140]:
+        - generic [ref=e141]:
+          - link "ECOMMIND" [ref=e142] [cursor=pointer]:
+            - /url: /
+            - img [ref=e144] [cursor=pointer]
+            - generic [ref=e146] [cursor=pointer]: ECOMMIND
+          - paragraph [ref=e147]: Transforme seu e-commerce com inteligência artificial. Automatize vendas, unifique canais e maximize lucros.
+          - generic [ref=e148]:
+            - generic [ref=e149]:
+              - img [ref=e150]
+              - generic [ref=e153]: contato@ecommind.com.br
+            - generic [ref=e154]:
+              - img [ref=e155]
+              - generic [ref=e157]: +55 (11) 9999-9999
+            - generic [ref=e158]:
+              - img [ref=e159]
+              - generic [ref=e162]: São Paulo, SP - Brasil
+        - generic [ref=e163]:
+          - heading "Produto" [level=3] [ref=e164]
+          - list [ref=e165]:
+            - listitem [ref=e166]:
+              - link "Funcionalidades" [ref=e167] [cursor=pointer]:
+                - /url: "#modulos"
+            - listitem [ref=e168]:
+              - link "Preços" [ref=e169] [cursor=pointer]:
+                - /url: "#precos"
+            - listitem [ref=e170]:
+              - link "Integrações" [ref=e171] [cursor=pointer]:
+                - /url: /integrations
+            - listitem [ref=e172]:
+              - link "API" [ref=e173] [cursor=pointer]:
+                - /url: /docs
+        - generic [ref=e174]:
+          - heading "Empresa" [level=3] [ref=e175]
+          - list [ref=e176]:
+            - listitem [ref=e177]:
+              - link "Sobre" [ref=e178] [cursor=pointer]:
+                - /url: /sobre
+            - listitem [ref=e179]:
+              - link "Blog" [ref=e180] [cursor=pointer]:
+                - /url: /blog
+            - listitem [ref=e181]:
+              - link "Carreiras" [ref=e182] [cursor=pointer]:
+                - /url: /careers
+            - listitem [ref=e183]:
+              - link "Contato" [ref=e184] [cursor=pointer]:
+                - /url: /contato
+        - generic [ref=e185]:
+          - heading "Suporte" [level=3] [ref=e186]
+          - list [ref=e187]:
+            - listitem [ref=e188]:
+              - link "Central de Ajuda" [ref=e189] [cursor=pointer]:
+                - /url: /help
+            - listitem [ref=e190]:
+              - link "Documentação" [ref=e191] [cursor=pointer]:
+                - /url: /docs
+            - listitem [ref=e192]:
+              - link "Status" [ref=e193] [cursor=pointer]:
+                - /url: /status
+            - listitem [ref=e194]:
+              - link "Comunidade" [ref=e195] [cursor=pointer]:
+                - /url: /community
+        - generic [ref=e196]:
+          - heading "Legal" [level=3] [ref=e197]
+          - list [ref=e198]:
+            - listitem [ref=e199]:
+              - link "Privacidade" [ref=e200] [cursor=pointer]:
+                - /url: /privacy
+            - listitem [ref=e201]:
+              - link "Termos" [ref=e202] [cursor=pointer]:
+                - /url: /terms
+            - listitem [ref=e203]:
+              - link "Cookies" [ref=e204] [cursor=pointer]:
+                - /url: /cookies
+            - listitem [ref=e205]:
+              - link "LGPD" [ref=e206] [cursor=pointer]:
+                - /url: /lgpd
+      - generic [ref=e208]:
+        - paragraph [ref=e209]: © 2025 ECOMMIND. Todos os direitos reservados.
+        - generic [ref=e210]:
+          - link [ref=e211] [cursor=pointer]:
+            - /url: https://instagram.com/ecommind
+            - img [ref=e212] [cursor=pointer]
+          - link [ref=e215] [cursor=pointer]:
+            - /url: https://linkedin.com/company/ecommind
+            - img [ref=e216] [cursor=pointer]
+          - link [ref=e220] [cursor=pointer]:
+            - /url: https://twitter.com/ecommind
+            - img [ref=e221] [cursor=pointer]
+        - generic [ref=e223]:
+          - generic [ref=e224]: SSL Seguro
+          - generic [ref=e226]: LGPD Compliant
+  - button "Open Next.js Dev Tools" [ref=e233] [cursor=pointer]:
+    - img [ref=e234] [cursor=pointer]
+  - alert [ref=e237]
+```

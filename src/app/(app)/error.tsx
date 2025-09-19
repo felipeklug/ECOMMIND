@@ -8,7 +8,7 @@ import { useEffect } from 'react';
 import { AlertTriangle, RefreshCw, Home, Bug } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { logSecure } from '@/lib/logger';
+import { logger } from '@/lib/logger';
 
 interface ErrorPageProps {
   error: Error & { digest?: string };
@@ -18,7 +18,7 @@ interface ErrorPageProps {
 export default function ErrorPage({ error, reset }: ErrorPageProps) {
   useEffect(() => {
     // Log error securely (without sensitive data)
-    logSecure('App error boundary triggered', {
+    logger.error('App error boundary triggered', {
       errorMessage: error.message,
       errorDigest: error.digest,
       errorStack: error.stack?.substring(0, 500), // Limit stack trace

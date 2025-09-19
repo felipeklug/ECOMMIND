@@ -256,31 +256,221 @@ async function processWebhookEvent(
 }
 
 async function processOrderWebhook(notification: any, companyId: string, supabase: any): Promise<void> {
-  // TODO: Implement order webhook processing
-  // This would trigger incremental sync for the specific order
-  // Extract order ID from resource: /orders/123456 -> 123456
-  const orderId = notification.resource.split('/').pop();
-  
-  // Could trigger background job to sync this specific order
-  logSecure('Processing order webhook', {
-    companyId,
-    orderId,
-    resource: notification.resource,
-  });
+  try {
+    // Extract order ID from resource: /orders/123456 -> 123456
+    const orderId = notification.resource.split('/').pop();
+
+    logSecure('Processing order webhook', {
+      companyId,
+      orderId,
+      resource: notification.resource,
+    });
+
+    // Get ML integration for API calls
+    const { data: integration } = await supabase
+      .from('integrations_meli')
+      .select('token_ciphertext')
+      .eq('company_id', companyId)
+      .single();
+
+    if (!integration) {
+      throw new Error('ML integration not found');
+    }
+
+    // Decrypt token and create adapter
+    const decryptedToken = await decryptToken(integration.token_ciphertext);
+    const adapter = new MeliAdapter(JSON.parse(decryptedToken));
+
+    // Fetch order details from ML API
+    const orderDetail = await adapter.getOrder(orderId);
+    if (!orderDetail) {
+      throw new Error('Failed to fetch order details from ML API');
+    }
+
+    // Map to our order schema
+    const mappedOrder = {
+      company_id: companyId,
+      order_id: `meli_${orderDetail.id}`,
+      channel: 'meli',
+      order_dt: new Date(orderDetail.date_created),
+      buyer_id: orderDetail.buyer.id.toString(),
+      buyer_name: orderDetail.buyer.nickname,
+      buyer_email: orderDetail.buyer.email || null,
+      status: mapMeliOrderStatus(orderDetail.status),
+      payment_method: orderDetail.payments?.[0]?.payment_method_id || null,
+      shipping_method: orderDetail.shipping?.shipping_option?.name || null,
+      total_amount: orderDetail.total_amount,
+      shipping_cost: orderDetail.shipping?.cost || 0,
+      discount: orderDetail.coupon?.amount || 0,
+      external_id: orderDetail.id.toString(),
+      metadata: {
+        meli_order: orderDetail,
+        fees: orderDetail.fees_summary || {},
+        shipping: orderDetail.shipping || {},
+        webhook_processed_at: new Date().toISOString()
+      }
+    };
+
+    // Upsert order
+    await supabase
+      .from('orders')
+      .upsert(mappedOrder, {
+        onConflict: 'company_id,order_id'
+      });
+
+    // Process order items
+    for (const item of orderDetail.order_items) {
+      const mappedItem = {
+        company_id: companyId,
+        order_id: mappedOrder.order_id,
+        item_id: `${mappedOrder.order_id}_${item.item.id}`,
+        sku: item.item.seller_sku || item.item.id,
+        product_name: item.item.title,
+        quantity: item.quantity,
+        unit_price: item.unit_price,
+        total_price: item.full_unit_price * item.quantity,
+        external_product_id: item.item.id,
+        metadata: {
+          meli_item: item,
+          variation_id: item.item.variation_id || null
+        }
+      };
+
+      await supabase
+        .from('order_items')
+        .upsert(mappedItem, {
+          onConflict: 'company_id,item_id'
+        });
+    }
+
+    logSecure('Order webhook processed successfully', {
+      companyId,
+      orderId,
+      status: orderDetail.status
+    });
+
+  } catch (error) {
+    logSecure('Error processing order webhook', {
+      companyId,
+      resource: notification.resource,
+      error: error instanceof Error ? error.message : 'Unknown error'
+    });
+    throw error;
+  }
+}
+
+// Helper function to map Meli order status to our status
+function mapMeliOrderStatus(meliStatus: string): string {
+  const statusMap: Record<string, string> = {
+    'confirmed': 'confirmed',
+    'payment_required': 'pending',
+    'payment_in_process': 'pending',
+    'paid': 'confirmed',
+    'shipped': 'shipped',
+    'delivered': 'delivered',
+    'cancelled': 'cancelled',
+    'invalid': 'cancelled'
+  };
+
+  return statusMap[meliStatus] || 'pending';
 }
 
 async function processItemWebhook(notification: any, companyId: string, supabase: any): Promise<void> {
-  // TODO: Implement item webhook processing
-  // This would trigger incremental sync for the specific item
-  // Extract item ID from resource: /items/MLB123456 -> MLB123456
-  const itemId = notification.resource.split('/').pop();
-  
-  // Could trigger background job to sync this specific item
-  logSecure('Processing item webhook', {
-    companyId,
-    itemId,
-    resource: notification.resource,
-  });
+  try {
+    // Extract item ID from resource: /items/MLB123456 -> MLB123456
+    const itemId = notification.resource.split('/').pop();
+
+    logSecure('Processing item webhook', {
+      companyId,
+      itemId,
+      resource: notification.resource,
+    });
+
+    // Get ML integration for API calls
+    const { data: integration } = await supabase
+      .from('integrations_meli')
+      .select('token_ciphertext')
+      .eq('company_id', companyId)
+      .single();
+
+    if (!integration) {
+      throw new Error('ML integration not found');
+    }
+
+    // Decrypt token and create adapter
+    const decryptedToken = await decryptToken(integration.token_ciphertext);
+    const adapter = new MeliAdapter(JSON.parse(decryptedToken));
+
+    // Fetch item details from ML API
+    const itemDetail = await adapter.getItem(itemId);
+    if (!itemDetail) {
+      throw new Error('Failed to fetch item details from ML API');
+    }
+
+    // Update product attributes with latest ML data
+    const { data: existingProduct } = await supabase
+      .from('products')
+      .select('sku, attributes')
+      .eq('company_id', companyId)
+      .eq('attributes->meli_id', itemId)
+      .single();
+
+    if (existingProduct) {
+      // Update existing product with latest ML data
+      const updatedAttributes = {
+        ...existingProduct.attributes,
+        meli_status: itemDetail.status,
+        meli_health: itemDetail.health || null,
+        meli_available_quantity: itemDetail.available_quantity || 0,
+        meli_sold_quantity: itemDetail.sold_quantity || 0,
+        meli_price: itemDetail.price || 0,
+        meli_last_updated: new Date().toISOString(),
+        webhook_processed_at: new Date().toISOString()
+      };
+
+      await supabase
+        .from('products')
+        .update({
+          title: itemDetail.title,
+          active: itemDetail.status === 'active',
+          attributes: updatedAttributes,
+          updated_at: new Date()
+        })
+        .eq('company_id', companyId)
+        .eq('sku', existingProduct.sku);
+
+      // Update listing mapping
+      await supabase
+        .from('meli_listing_mapping')
+        .update({
+          status: itemDetail.status,
+          last_synced_at: new Date(),
+          updated_at: new Date()
+        })
+        .eq('company_id', companyId)
+        .eq('meli_id', itemId);
+
+      logSecure('Item webhook processed - product updated', {
+        companyId,
+        itemId,
+        sku: existingProduct.sku,
+        status: itemDetail.status
+      });
+    } else {
+      logSecure('Item webhook - product not found in database', {
+        companyId,
+        itemId
+      });
+    }
+
+  } catch (error) {
+    logSecure('Error processing item webhook', {
+      companyId,
+      resource: notification.resource,
+      error: error instanceof Error ? error.message : 'Unknown error'
+    });
+    throw error;
+  }
 }
 
 async function processQuestionWebhook(notification: any, companyId: string, supabase: any): Promise<void> {

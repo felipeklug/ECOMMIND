@@ -62,10 +62,53 @@ export async function rateLimit(options: RateLimitOptions): Promise<RateLimitRes
   // Increment count
   current.count++;
   store.set(key, current);
-  
+
   return {
     success: true,
     remaining: limit - current.count,
     reset: current.reset,
   };
+}
+
+/**
+ * Simple rate limiter for security operations
+ */
+export async function rateLimitSecurity(
+  identifier: string,
+  maxRequests: number,
+  windowSeconds: number
+): Promise<RateLimitResult & { retryAfter?: number }> {
+  const result = await rateLimit({
+    key: identifier,
+    limit: maxRequests,
+    window: windowSeconds * 1000
+  });
+
+  if (!result.success) {
+    const retryAfter = Math.ceil((result.reset - Date.now()) / 1000);
+    return { ...result, retryAfter };
+  }
+
+  return result;
+}
+
+/**
+ * Rate limit for ML operations with security focus
+ */
+export async function rateLimitMeliOperation(
+  companyId: string,
+  operation: 'oauth' | 'token' | 'data' | 'sync' | 'export'
+): Promise<RateLimitResult & { retryAfter?: number }> {
+  const limits = {
+    oauth: { max: 10, window: 15 * 60 }, // 10 per 15 minutes
+    token: { max: 100, window: 60 * 60 }, // 100 per hour
+    data: { max: 1000, window: 60 * 60 }, // 1000 per hour
+    sync: { max: 50, window: 60 * 60 }, // 50 per hour
+    export: { max: 5, window: 24 * 60 * 60 } // 5 per day
+  };
+
+  const limit = limits[operation];
+  const key = `meli_${operation}_${companyId}`;
+
+  return rateLimitSecurity(key, limit.max, limit.window);
 }

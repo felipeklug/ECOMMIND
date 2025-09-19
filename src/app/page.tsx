@@ -1,73 +1,72 @@
-/**
- * Home Page - Página inicial do site ECOMMIND
- */
-
-import { Metadata } from 'next';
-import { Hero } from '@/features/site/components/Hero';
-import { FeatureGrid } from '@/features/site/components/FeatureGrid';
-import { ModulesSection } from '@/features/site/components/ModulesSection';
-import { HowItWorks } from '@/features/site/components/HowItWorks';
-import { BenefitsSection } from '@/features/site/components/BenefitsSection';
-import { ResultsSection } from '@/features/site/components/ResultsSection';
-import { TestimonialsCarousel } from '@/features/site/components/TestimonialsCarousel';
-import { PricingSection } from '@/features/site/components/PricingSection';
-import { SecuritySection } from '@/features/site/components/SecuritySection';
-import { FAQSection } from '@/features/site/components/FAQSection';
-import { CTASection } from '@/features/site/components/CTASection';
-
-export const metadata: Metadata = {
-  title: 'ECOMMIND - Inteligência para E-commerce',
-  description: 'Transforme seus dados de e-commerce em insights acionáveis. BI inteligente, Chat 360, automações e muito mais. Integre Mercado Livre, Shopee e outros marketplaces.',
-  openGraph: {
-    title: 'ECOMMIND - Inteligência para E-commerce',
-    description: 'Transforme seus dados de e-commerce em insights acionáveis. BI inteligente, Chat 360, automações e muito mais.',
-    url: 'https://ecommind.com.br',
-    images: [
-      {
-        url: '/og-home.png',
-        width: 1200,
-        height: 630,
-        alt: 'ECOMMIND - Dashboard de E-commerce',
-      },
-    ],
-  },
-};
+import { Hero } from "@/features/site/components/Hero"
+import { DifferentialsGrid } from "@/features/site/components/DifferentialsGrid"
+import { ModulesGrid } from "@/features/site/components/ModulesGrid"
+import { HowItWorks } from "@/features/site/components/HowItWorks"
+import { ResultsShowcase } from "@/features/site/components/ResultsShowcase"
+import { NumbersThatMatter } from "@/features/site/components/NumbersThatMatter"
+import { Testimonials } from "@/features/site/components/Testimonials"
+import { PricingSection } from "@/features/site/components/PricingSection"
+import { SecuritySection } from "@/features/site/components/SecuritySection"
+import { FAQSection } from "@/features/site/components/FAQSection"
+import { FinalCTA } from "@/features/site/components/FinalCTA"
 
 export default function HomePage() {
   return (
     <>
       {/* Hero Section */}
-      <Hero />
-
-      {/* Features Grid */}
-      <FeatureGrid />
+      <section data-hero data-section="hero">
+        <Hero />
+      </section>
 
       {/* Modules Section */}
-      <ModulesSection />
+      <section id="modulos" data-section="modulos" className="scroll-mt-20">
+        <ModulesGrid />
+      </section>
+
+      {/* Differentials */}
+      <section data-section="differentials">
+        <DifferentialsGrid />
+      </section>
 
       {/* How It Works */}
-      <HowItWorks />
+      <section id="como-funciona" data-section="como-funciona" className="scroll-mt-20">
+        <HowItWorks />
+      </section>
 
-      {/* Benefits & KPIs */}
-      <BenefitsSection />
+      {/* Results Showcase */}
+      <section data-section="results">
+        <ResultsShowcase />
+      </section>
 
-      {/* Results & Metrics */}
-      <ResultsSection />
+      {/* Numbers That Matter */}
+      <section data-section="numbers">
+        <NumbersThatMatter />
+      </section>
 
       {/* Testimonials */}
-      <TestimonialsCarousel />
+      <section data-section="testimonials">
+        <Testimonials />
+      </section>
 
       {/* Pricing */}
-      <PricingSection />
+      <section id="precos" data-section="precos" data-pricing className="scroll-mt-20">
+        <PricingSection />
+      </section>
 
       {/* Security */}
-      <SecuritySection />
+      <section data-section="security">
+        <SecuritySection />
+      </section>
 
       {/* FAQ */}
-      <FAQSection />
+      <section id="faq" data-section="faq" className="scroll-mt-20">
+        <FAQSection />
+      </section>
 
       {/* Final CTA */}
-      <CTASection />
+      <section data-section="final-cta">
+        <FinalCTA />
+      </section>
     </>
-  );
+  )
 }

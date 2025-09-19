@@ -1,9 +1,27 @@
 {
-  "extends": ["next/core-web-vitals"],
+  "extends": [
+    "next/core-web-vitals",
+    "plugin:storybook/recommended"
+  ],
   "rules": {
     "@typescript-eslint/no-unused-vars": "error",
     "@typescript-eslint/no-explicit-any": "error",
     "prefer-const": "error",
-    "no-var": "error"
+    "no-var": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["archive/*", "archive/**"],
+            "message": "🚫 BLOQUEADO: Não importe de 'archive/'. Use apenas 'src/components/ui/', 'src/premium/' ou 'src/styles/'."
+          },
+          {
+            "group": ["**/legacy", "**/legacy/*"],
+            "message": "🚫 BLOQUEADO: Componentes legacy foram arquivados. Use a nova arquitetura premium."
+          }
+        ]
+      }
+    ]
   }
 }
